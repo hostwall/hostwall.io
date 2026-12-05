@@ -3,10 +3,13 @@
   "pages": [
     "index",
     "overview",
+    "analytics",
     "sites",
     "attacks",
     "requests",
+    "access-rules",
     "exceptions",
+    "activity",
     "settings"
   ]
 }
