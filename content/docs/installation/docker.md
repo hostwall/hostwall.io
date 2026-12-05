@@ -3,7 +3,7 @@ title: "Docker"
 description: "Run HostWall with Docker or Docker Compose: volumes, ports, the dashboard address, the initial password and the CLI."
 source: "docs/install.md"
 ---
-The image is `ghcr.io/hostwall/hostwall`, built for `linux/amd64` and `linux/arm64`. Tags are the release version without the `v` (`0.1.0`), the minor version (`0.1`), and `latest` (stable releases only, not pre-releases).
+The image is `ghcr.io/hostwall/hostwall`, built for `linux/amd64` and `linux/arm64`. Tags are the release version without the `v` (`0.2.0`), the minor version (`0.2`), and `latest` (stable releases only, not pre-releases).
 
 The image is based on distroless and runs as a non-root user (UID `65532`). There is no shell inside it.
 

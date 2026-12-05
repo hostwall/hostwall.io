@@ -83,7 +83,7 @@ sudo hostwall status
 ```
 
 ```
-● hostwall v0.1.0 is running (up 3m12s)
+● hostwall v0.2.0 is running (up 3m12s)
   data: /var/lib/hostwall
   config: /etc/hostwall/hostwall.yaml
 

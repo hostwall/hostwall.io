@@ -47,8 +47,8 @@ import type { Status } from '@/components/marketing';
 export type Feature = { icon: ReactNode; title: string; body: string; status: Status; doc?: string };
 export type FeatureGroup = { id: string; icon: ReactNode; title: string; lead: string; items: Feature[] };
 
-// The full feature list. "now" ships in v0.1; "next" is v0.2; "later" is
-// on the roadmap (v0.3 to v1.0). Keep in step with ROADMAP.md.
+// The full feature list. "now" ships today (v0.2); "next" is coming next;
+// "later" is on the roadmap (v0.3 to v1.0). Keep in step with ROADMAP.md.
 export const featureGroups: FeatureGroup[] = [
   {
     id: 'protection',
@@ -62,10 +62,10 @@ export const featureGroups: FeatureGroup[] = [
       { icon: <Power />, title: 'Fail open or closed', body: 'Decide what happens if inspection ever fails: keep the site up, or refuse uninspected traffic.', status: 'now', doc: 'configuration' },
       { icon: <ScanSearch />, title: 'Request body inspection', body: 'Forms, JSON, XML and file uploads are inspected up to a limit you set.', status: 'now', doc: 'configuration' },
       { icon: <Route />, title: 'Paths to skip', body: 'Let health checks and trusted webhooks through without inspection, safely matched on the normalised path.', status: 'now', doc: 'configuration' },
-      { icon: <Timer />, title: 'Rate limiting', body: 'Limit requests per IP and per path to stop brute force and floods.', status: 'next' },
+      { icon: <Timer />, title: 'Rate limiting', body: 'Limit requests per IP address on each site to slow down brute force and floods. Per-path limits are next.', status: 'now', doc: 'configuration' },
       { icon: <Bot />, title: 'Bot challenges', body: 'A proof-of-work check page for suspicious clients, with no CAPTCHA and no third-party service.', status: 'next' },
       { icon: <BadgeCheck />, title: 'Verified bots and AI crawlers', body: 'Recognise real search engines, and choose which AI crawlers may read your site.', status: 'next' },
-      { icon: <MapPin />, title: 'IP and country rules', body: 'Allow or block IP ranges and countries per site.', status: 'next' },
+      { icon: <MapPin />, title: 'IP and country rules', body: 'Block IP addresses, ranges and whole countries, or always allow trusted addresses, per site or everywhere, with an expiry.', status: 'now', doc: 'dashboard/access-rules' },
       { icon: <Bug />, title: 'Virtual patches for CVEs', body: 'Rules for newly published vulnerabilities in popular apps, before you can update them.', status: 'later' },
       { icon: <Fingerprint />, title: 'Open semantic engine', body: 'A detection engine that understands SQL and HTML instead of matching patterns, with a public benchmark.', status: 'later' },
     ],
@@ -79,7 +79,8 @@ export const featureGroups: FeatureGroup[] = [
       { icon: <Waypoints />, title: 'Reverse proxy for many sites', body: 'Any number of domains on one server, each with its own app and settings.', status: 'now', doc: 'add-a-site' },
       { icon: <Lock />, title: 'Automatic HTTPS', body: 'Free Let’s Encrypt certificates, issued and renewed for you, with HTTP-to-HTTPS redirects.', status: 'now', doc: 'https' },
       { icon: <Zap />, title: 'HTTP/2 and WebSocket', body: 'Modern protocols work out of the box, including live apps and chat.', status: 'now', doc: 'configuration' },
-      { icon: <Split />, title: 'Load balancing', body: 'Give a site several app addresses and requests are spread across them in turn.', status: 'now', doc: 'configuration' },
+      { icon: <Split />, title: 'Load balancing', body: 'Give a site several app addresses and share requests between them, in turn or sticky per visitor.', status: 'now', doc: 'configuration' },
+      { icon: <SlidersHorizontal />, title: 'Proxy controls', body: 'Host header, request and response headers, app timeout, upload size limit, and apps with self-signed certificates.', status: 'now', doc: 'configuration' },
       { icon: <LockKeyhole />, title: 'Security headers', body: 'Basic or strict presets add HSTS, nosniff, frame and referrer policies.', status: 'now', doc: 'configuration' },
       { icon: <Gauge />, title: 'Compression', body: 'gzip for HTML, JSON, CSS and JavaScript, for visitors that support it.', status: 'now', doc: 'configuration' },
       { icon: <Cloud />, title: 'Real client IPs behind CDNs', body: 'Works behind Cloudflare and load balancers, trusting forwarding headers only from proxies you list.', status: 'now', doc: 'cloudflare' },
@@ -94,11 +95,14 @@ export const featureGroups: FeatureGroup[] = [
     items: [
       { icon: <ChartLine />, title: 'Overview', body: 'Requests, attacks, latency and top attackers at a glance, with live charts.', status: 'now', doc: 'dashboard/overview' },
       { icon: <MessageSquareText />, title: '“Why was this blocked?”', body: 'Every attack is explained in plain language: what it is, which rule matched, and where in the request.', status: 'now', doc: 'dashboard/attacks' },
+      { icon: <ChartLine />, title: 'Traffic analytics', body: 'Visitors, countries on a world map, live requests per second, status codes, browsers and bots, top paths and referrers.', status: 'now', doc: 'dashboard/analytics' },
+      { icon: <MessageSquareText />, title: 'Insights', body: 'Plain-language findings, like one address sending most attacks, with a button to fix each one.', status: 'now', doc: 'dashboard/analytics' },
       { icon: <ListChecks />, title: 'Request log', body: 'Every request with status, timing and result, live, with filters and a cURL command to replay it.', status: 'now', doc: 'dashboard/requests' },
       { icon: <UserCheck />, title: 'Safe “Allow this”', body: 'Fix a false alarm for one field on one path, one path, or one site. Every other rule keeps working.', status: 'now', doc: 'false-positives' },
       { icon: <Layers />, title: 'Edit sites from the dashboard', body: 'Change modes and options for every site, including sites from your config file.', status: 'now', doc: 'dashboard/sites' },
+      { icon: <ListChecks />, title: 'Activity log', body: 'Every sign-in and every change to sites, rules and settings, with who made it and from where.', status: 'now', doc: 'dashboard/activity' },
       { icon: <Activity />, title: 'Prometheus metrics', body: 'Requests, results, upstream errors and WAF timing for Grafana and friends.', status: 'now', doc: 'configuration' },
-      { icon: <Bell />, title: 'Alerts', body: 'Email and webhook alerts for attack spikes, certificate problems and downtime.', status: 'later' },
+      { icon: <Bell />, title: 'Alerts', body: 'Email, Slack and webhook alerts for attack spikes, certificate problems and downtime.', status: 'next' },
     ],
   },
   {

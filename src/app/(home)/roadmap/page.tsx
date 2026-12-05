@@ -8,7 +8,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = pageMeta({
   title: "Roadmap",
   imageTitle: "HostWall Roadmap: What’s Coming Next",
-  description: "What is planned for HostWall: rate limiting and bot protection in v0.2, a new detection engine in v0.3, and clustering in v1.0. All free.",
+  description: "What is planned for HostWall: the rest of the protection features in v0.2 (bot challenges, flood protection, alerts), a new detection engine in v0.3, and clustering in v1.0. All free.",
   path: '/roadmap/',
   eyebrow: "Roadmap",
 });
@@ -18,11 +18,10 @@ type Phase = { v: string; when: string; title: string; goal: string; icon: React
 const phases: Phase[] = [
   {
     v: 'v0.1',
-    when: 'Now',
+    when: 'Done',
     title: 'Foundation',
     goal: 'Install HostWall on a server and protect a site in five minutes, using only the docs.',
     icon: <Rocket />,
-    current: true,
     items: [
       'Reverse proxy for many sites, HTTP/2 and WebSocket',
       'Automatic HTTPS with Let’s Encrypt',
@@ -38,10 +37,11 @@ const phases: Phase[] = [
   },
   {
     v: 'v0.2',
-    when: 'Next',
+    when: 'Now',
     title: 'Protection',
-    goal: 'Every everyday protection feature other self-hosted WAFs offer, all free.',
+    goal: 'Every everyday protection feature other self-hosted WAFs offer, all free. v0.2.0 ships rate limits, IP and country rules, sticky load balancing, analytics and the audit log.',
     icon: <ShieldCheck />,
+    current: true,
     items: [
       'Rate limits per site, path and IP; HTTP flood protection; “I’m under attack” switch',
       'Proof-of-work challenge, with Turnstile and hCaptcha options',

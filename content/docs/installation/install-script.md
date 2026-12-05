@@ -38,14 +38,14 @@ The script checks the SHA-256 checksum from the release. It does not check the r
 
 | Variable | Example | Effect |
 | --- | --- | --- |
-| `HOSTWALL_VERSION` | `v0.1.0` | Install this version instead of the latest |
+| `HOSTWALL_VERSION` | `v0.2.0` | Install this version instead of the latest |
 | `HOSTWALL_NO_SERVICE` | `1` | Only install the binary; don't create the user, directories or service |
-| `HOSTWALL_BASE_URL` | `https://mirror.example.com/hostwall/v0.1.0` | Download the archive and `checksums.txt` from this URL instead of GitHub (mirrors, CI). Requires `HOSTWALL_VERSION`. |
+| `HOSTWALL_BASE_URL` | `https://mirror.example.com/hostwall/v0.2.0` | Download the archive and `checksums.txt` from this URL instead of GitHub (mirrors, CI). Requires `HOSTWALL_VERSION`. |
 
 Pass them to `sh`, not to `curl`:
 
 ```sh
-curl -fsSL https://www.hostwall.io/install | HOSTWALL_VERSION=v0.1.0 sh
+curl -fsSL https://www.hostwall.io/install | HOSTWALL_VERSION=v0.2.0 sh
 curl -fsSL https://www.hostwall.io/install | HOSTWALL_NO_SERVICE=1 sh
 ```
 

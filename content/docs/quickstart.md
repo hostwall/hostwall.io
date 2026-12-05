@@ -8,7 +8,7 @@ This guide takes you from an empty Linux server to a website protected by HostWa
 
 :::info[Note]
 
-HostWall is at v0.1. Start every site in **monitor mode** (the default) and switch to block mode once you have checked for false alarms.
+HostWall is at v0.2. Start every site in **monitor mode** (the default) and switch to block mode once you have checked for false alarms.
 
 :::
 

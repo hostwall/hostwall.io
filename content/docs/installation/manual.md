@@ -8,7 +8,7 @@ source: "docs/install.md"
 1. Download the archive for your platform, the checksum file and its signature from the [releases page](https://github.com/hostwall/hostwall/releases):
 
    ```sh
-   VERSION=v0.1.0
+   VERSION=v0.2.0
    ARCH=amd64     # or arm64
    BASE="https://github.com/hostwall/hostwall/releases/download/$VERSION"
    curl -fLO "$BASE/hostwall_${VERSION#v}_linux_${ARCH}.tar.gz"

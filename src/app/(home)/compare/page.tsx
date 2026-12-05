@@ -22,7 +22,9 @@ const rows: [string, Cell, Cell, Cell][] = [
   ['Open detection engine', false, true, true],
   ['Paid edition', 'Pro', 'Pro', 'None'],
   ['Backup', 'Database dump + files', 'Database dump', 'One file'],
-  ['Rate limits, bot challenges', true, true, 'v0.2'],
+  ['Rate limits', true, true, true],
+  ['Country blocking', true, true, true],
+  ['Bot challenges', true, true, 'Planned'],
 ];
 
 const reasons: [ReactNode, string, string][] = [

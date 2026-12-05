@@ -111,7 +111,7 @@ function Hero() {
           href="/roadmap"
           className="mb-7 inline-flex items-center gap-2 rounded-full border border-fd-border bg-fd-card/70 px-3 py-1 text-xs font-medium text-fd-muted-foreground backdrop-blur transition hover:text-fd-foreground"
         >
-          <span className="rounded-full bg-fd-primary px-1.5 py-0.5 text-[10px] font-semibold text-fd-primary-foreground">v0.1</span>
+          <span className="rounded-full bg-fd-primary px-1.5 py-0.5 text-[10px] font-semibold text-fd-primary-foreground">v0.2</span>
           Early release, free and open source
           <ArrowRight className="size-3" />
         </Link>
@@ -345,7 +345,7 @@ function Highlights() {
       id="features"
       eyebrow="Features"
       title="Everything you need. Nothing to assemble."
-      lead={`${countNow} features ship today, with rate limits, bot challenges and more coming in v0.2. All of it free.`}
+      lead={`${countNow} features ship today, with bot challenges, alerts and more coming next. All of it free.`}
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(([icon, title, body, doc]) => (
@@ -479,7 +479,7 @@ const faqItems: { q: string; a: ReactNode; text?: string }[] = [
   { q: 'Do I still need nginx, Apache or Caddy?', a: 'No. HostWall is a complete reverse proxy with automatic HTTPS. It can also run behind your existing proxy or a CDN like Cloudflare if you prefer.' },
   { q: 'What do I need to run it?', a: 'A Linux server with 512 MB of RAM or more (any small VPS), ports 80 and 443 open, and a domain pointing at the server. It also runs on macOS and Windows, on x86-64 and ARM64, with or without Docker.' },
   { q: 'Does it work with Cloudflare?', a: 'Yes. Put HostWall behind Cloudflare or any CDN and tell it which proxies to trust, so it sees and logs the real visitor IP.' },
-  { q: 'Is v0.1 ready for production?', a: 'It is an early release. Run new sites in monitor mode first, keep a backup (one command), and report anything odd on GitHub. Rate limits and bot challenges arrive in v0.2.' },
+  { q: 'Is v0.2 ready for production?', a: 'It is an early release. Run new sites in monitor mode first, keep a backup (one command), and report anything odd on GitHub. Bot challenges and alerts are next.' },
   { q: 'Is it really free?', a: 'Yes. There is no paid edition, no license key and no feature held back. The project is funded by sponsors and grants.' },
 ];
 
