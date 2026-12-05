@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Rebuild when the docs change in the main repo (it sends this event).
+  repository_dispatch:
+    types: [docs-updated]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Clones hostwall/hostwall and fails on broken docs links.
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Smoke test
+        run: |
+          npx next start -p 3000 &
+          for i in $(seq 1 30); do curl -fs http://localhost:3000/ >/dev/null && break; sleep 1; done
+          curl -fsS http://localhost:3000/ | grep -q 'fits in one file'
+          for p in features download compare roadmap security privacy; do curl -fsS http://localhost:3000/$p/ >/dev/null; done
+          for f in robots.txt sitemap.xml manifest.webmanifest llms.txt; do curl -fsS http://localhost:3000/$f >/dev/null; done
+          curl -fsS 'http://localhost:3000/og/?title=CI' -o /dev/null -w '%{content_type}' | grep -q image/png
+          curl -fsS http://localhost:3000/features/ | grep -q 'rel="canonical" href="https://www.hostwall.io/features/"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/no-such-page/)" = 404
+          curl -fsSL http://localhost:3000/install | head -1 | grep -q '^#!/bin/sh'
+          curl -fsSL http://localhost:3000/docs | grep -q 'Introduction'
+          curl -fsS http://localhost:3000/docs/v1/quickstart/ | grep -q 'Quickstart'
+          curl -fsSL 'http://localhost:3000/api/search?query=docker' | grep -q '/docs/v1/installation/docker'

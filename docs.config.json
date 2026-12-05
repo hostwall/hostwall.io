@@ -1,0 +1,115 @@
+{
+  "site": "https://www.hostwall.io",
+  "version": "v1",
+  "repo": "https://github.com/hostwall/hostwall",
+  "branch": "main",
+  "docsDir": "docs",
+  "home": "introduction",
+  "sections": [
+    {
+      "title": "Getting started",
+      "items": [
+        { "title": "Introduction", "path": "introduction", "source": "docs/introduction.md",
+          "description": "What HostWall is: an open-source, self-hosted web application firewall in one binary, with a reverse proxy, OWASP CRS, automatic HTTPS and a dashboard." },
+        { "title": "Quickstart", "path": "quickstart", "source": "docs/quickstart.md",
+          "description": "From a fresh VPS to a website protected by HostWall in about 5 minutes: DNS, install, sign in, monitor mode, a test attack and block mode." },
+        { "title": "Requirements", "path": "requirements", "source": "docs/requirements.md",
+          "description": "Server, network, DNS and app requirements for running HostWall." },
+        { "title": "Installation", "path": "installation", "source": "docs/install.md", "preamble": true, "sections": [],
+          "description": "All the ways to install HostWall: the install script, Docker, a manual binary install, building from source, Windows and macOS.",
+          "items": [
+            { "title": "Install script", "path": "installation/install-script", "source": "docs/install.md", "sections": ["Install script (Linux and macOS)"],
+              "description": "Install HostWall on Linux with one command: what the install script does, its environment variables, upgrading and uninstalling." },
+            { "title": "Docker", "path": "installation/docker", "source": "docs/install.md", "sections": ["Docker"],
+              "description": "Run HostWall with Docker or Docker Compose: volumes, ports, the dashboard address, the initial password and the CLI." },
+            { "title": "Manual and from source", "path": "installation/manual", "source": "docs/install.md", "sections": ["Manual binary install", "Build from source"],
+              "description": "Install the HostWall binary by hand with signature and checksum verification, or build it from source with Go." },
+            { "title": "Windows and macOS", "path": "installation/windows-macos", "source": "docs/install.md", "sections": ["Windows", "macOS"],
+              "description": "Run HostWall on Windows and macOS: downloads, default paths and current limitations." }
+          ] },
+        { "title": "First sign-in", "path": "first-sign-in", "source": "docs/first-sign-in.md",
+          "description": "Sign in to the HostWall dashboard for the first time: the initial admin password, the SSH tunnel, choosing a password and turning on two-factor sign-in." },
+        { "title": "Add a site", "path": "add-a-site", "source": "docs/add-a-site.md",
+          "description": "Protect a website or API with HostWall from the dashboard, the CLI or the config file, and check that it works." }
+      ]
+    },
+    {
+      "title": "Guides",
+      "items": [
+        { "title": "Monitor vs block mode", "path": "monitor-mode", "source": "docs/monitor-mode.md",
+          "description": "How HostWall's monitor, block and off modes work, how requests are scored, and how to roll out blocking safely." },
+        { "title": "Handling false positives", "path": "false-positives", "source": "docs/false-positives.md",
+          "description": "Find and fix false alarms in HostWall: monitor mode, reading why a request was blocked, Allow this exceptions and paranoia levels." },
+        { "title": "Behind Cloudflare and CDNs", "path": "cloudflare", "source": "docs/cloudflare.md",
+          "description": "Run HostWall behind Cloudflare, another CDN, a load balancer or a reverse proxy: trusted proxies, real client IPs and SSL mode Full (strict)." },
+        { "title": "HTTPS certificates", "path": "https", "source": "docs/https.md",
+          "description": "How HostWall gets and renews Let's Encrypt certificates automatically, how to check them, and staging and custom ACME servers." },
+        { "title": "Backups and restore", "path": "backups", "source": "docs/backups.md",
+          "description": "Back up HostWall to one file, schedule backups, restore, and move HostWall to a new server." },
+        { "title": "Upgrading", "path": "upgrading", "source": "docs/upgrading.md",
+          "description": "Upgrade HostWall with signed releases and automatic rollback, for every install method." }
+      ]
+    },
+    {
+      "title": "Dashboard",
+      "items": [
+        { "title": "About the dashboard", "path": "dashboard", "source": "docs/dashboard.md", "preamble": true, "sections": [],
+          "description": "How to open the HostWall dashboard and find your way around it." },
+        { "title": "Overview", "path": "dashboard/overview", "source": "docs/dashboard.md", "sections": ["Overview"],
+          "description": "The HostWall dashboard Overview page: traffic, attacks, top attackers and health at a glance." },
+        { "title": "Sites", "path": "dashboard/sites", "source": "docs/dashboard.md", "sections": ["Sites"],
+          "description": "Add and edit protected sites in the HostWall dashboard, switch between off, monitor and block, and change config-file sites." },
+        { "title": "Attacks", "path": "dashboard/attacks", "source": "docs/dashboard.md", "sections": ["Attacks"],
+          "description": "Browse and filter security events in the HostWall dashboard, see why each request was blocked, and allow false positives." },
+        { "title": "Requests", "path": "dashboard/requests", "source": "docs/dashboard.md", "sections": ["Requests"],
+          "description": "See every request your sites received in the HostWall dashboard: live updates, filters, details and cURL replay." },
+        { "title": "Exceptions", "path": "dashboard/exceptions", "source": "docs/dashboard.md", "sections": ["Exceptions"],
+          "description": "Review and delete Allow this exceptions in the HostWall dashboard." },
+        { "title": "Settings and security", "path": "dashboard/settings", "source": "docs/dashboard.md", "sections": ["Settings and security"],
+          "description": "HostWall dashboard settings: the request log, change your password, turn on two-factor sign-in, and see system status, listeners and certificates." }
+      ]
+    },
+    {
+      "title": "Reference",
+      "items": [
+        { "title": "Configuration file", "path": "configuration", "source": "docs/configuration.md", "exclude": ["Environment variables"],
+          "description": "Complete reference for HostWall's YAML configuration file: every key, its type, default and notes." },
+        { "title": "CLI", "path": "cli", "source": "docs/cli.md", "preamble": true, "sections": ["Common flags", "Running commands as root", "Exit codes"],
+          "description": "The hostwall command-line interface: commands, common flags, running as root and exit codes.",
+          "items": [
+            { "title": "run, validate, reload, status", "path": "cli/server", "source": "docs/cli.md", "sections": ["run", "validate", "reload", "status"],
+              "description": "hostwall run, validate, reload and status: start HostWall, check and apply configuration, and see what's running." },
+            { "title": "site", "path": "cli/site", "source": "docs/cli.md", "sections": ["site"],
+              "description": "hostwall site: list, add, remove and change the mode of protected sites from the command line." },
+            { "title": "logs", "path": "cli/logs", "source": "docs/cli.md", "sections": ["logs"],
+              "description": "hostwall logs: print and follow security events from the command line." },
+            { "title": "backup and restore", "path": "cli/backup", "source": "docs/cli.md", "sections": ["backup", "restore"],
+              "description": "hostwall backup and restore: save HostWall to one file and restore it." },
+            { "title": "admin reset", "path": "cli/admin", "source": "docs/cli.md", "sections": ["admin reset"],
+              "description": "hostwall admin reset: give the dashboard admin a new password and turn two-factor sign-in off." },
+            { "title": "upgrade and version", "path": "cli/upgrade", "source": "docs/cli.md", "sections": ["upgrade", "version"],
+              "description": "hostwall upgrade and version: signed self-upgrades with rollback, and build information." }
+          ] },
+        { "title": "Environment variables", "path": "environment-variables", "source": "docs/configuration.md", "sections": ["Environment variables"],
+          "description": "Environment variables read by HostWall and its install script." },
+        { "title": "Ports and files", "path": "ports-and-files", "source": "docs/install.md", "sections": ["Ports and firewall", "File locations"],
+          "description": "The ports HostWall uses, firewall setup, and where its binary, config and data live on Linux, macOS and Windows." }
+      ]
+    },
+    {
+      "title": "Help",
+      "items": [
+        { "title": "FAQ", "path": "faq", "source": "docs/faq.md",
+          "description": "Frequently asked questions about HostWall: performance, comparisons with SafeLine, BunkerWeb and ModSecurity, privacy, backups and more." },
+        { "title": "Troubleshooting", "path": "troubleshooting", "source": "docs/troubleshooting.md",
+          "description": "Fix common HostWall problems: ports in use, certificates not issued, 502 errors, client IPs, dashboard lockouts and logs." },
+        { "title": "Getting support", "path": "support", "source": "docs/support.md",
+          "description": "Where to ask questions, report bugs, false positives and security problems in HostWall." },
+        { "title": "Changelog", "path": "changelog", "source": "CHANGELOG.md",
+          "description": "What changed in each HostWall release." },
+        { "title": "Contributing", "path": "contributing", "source": "CONTRIBUTING.md",
+          "description": "How to contribute to HostWall: development setup, project layout and pull request rules." }
+      ]
+    }
+  ]
+}

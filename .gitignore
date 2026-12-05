@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.source/
+.cache/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Generated from the hostwall repo by scripts/sync-docs.mjs
+content/
+public/images/
