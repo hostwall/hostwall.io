@@ -1,0 +1,12 @@
+{
+  "title": "CLI",
+  "pages": [
+    "index",
+    "server",
+    "site",
+    "logs",
+    "backup",
+    "admin",
+    "upgrade"
+  ]
+}

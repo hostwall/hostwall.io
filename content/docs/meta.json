@@ -1,0 +1,32 @@
+{
+  "title": "HostWall Docs",
+  "pages": [
+    "---Getting started---",
+    "introduction",
+    "quickstart",
+    "requirements",
+    "installation",
+    "first-sign-in",
+    "add-a-site",
+    "---Guides---",
+    "monitor-mode",
+    "false-positives",
+    "cloudflare",
+    "https",
+    "backups",
+    "upgrading",
+    "---Dashboard---",
+    "dashboard",
+    "---Reference---",
+    "configuration",
+    "cli",
+    "environment-variables",
+    "ports-and-files",
+    "---Help---",
+    "faq",
+    "troubleshooting",
+    "support",
+    "changelog",
+    "contributing"
+  ]
+}

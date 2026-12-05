@@ -1,0 +1,12 @@
+{
+  "title": "About the dashboard",
+  "pages": [
+    "index",
+    "overview",
+    "sites",
+    "attacks",
+    "requests",
+    "exceptions",
+    "settings"
+  ]
+}

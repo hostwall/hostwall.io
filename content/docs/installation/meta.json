@@ -1,0 +1,10 @@
+{
+  "title": "Installation",
+  "pages": [
+    "index",
+    "install-script",
+    "docker",
+    "manual",
+    "windows-macos"
+  ]
+}

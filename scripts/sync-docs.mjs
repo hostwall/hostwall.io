@@ -8,10 +8,12 @@
 //   1. HOSTWALL_REPO_DIR, a local checkout of hostwall/hostwall
 //   2. ../hostwall, when this repo sits next to it
 //   3. a shallow git clone of HOSTWALL_REPO_URL at HOSTWALL_REF (default main)
+//   4. if none of those work, the copy already committed in content/ and
+//      public/images/ is used as is
 //
 // docs.config.json lists every page: its URL path, its source file and
 // (optionally) which "## " sections of that file it holds. Output:
-//   content/docs/**/*.md + meta.json   (generated, not committed)
+//   content/docs/**/*.md + meta.json   (generated, committed as a fallback)
 //   public/images/*                    (screenshots from docs/images)
 //   content/install.sh                 (served at /install)
 
@@ -38,7 +40,17 @@ function findRepo() {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(path.dirname(dir), { recursive: true });
   console.log(`Cloning ${url} (${ref})…`);
-  execFileSync('git', ['clone', '--depth', '1', '--branch', ref, url, dir], { stdio: 'inherit' });
+  try {
+    execFileSync('git', ['clone', '--depth', '1', '--branch', ref, url, dir], { stdio: 'inherit' });
+  } catch (err) {
+    // The main repo can't be reached (not public yet, or no network): build
+    // from the copy of the docs committed in content/ and public/images/.
+    if (fs.existsSync(path.join(HERE, 'content', 'docs')) && fs.existsSync(path.join(HERE, 'content', 'install.sh'))) {
+      console.warn(`Could not clone ${url}; using the committed copy in content/ (run npm run sync locally to refresh it).`);
+      process.exit(0);
+    }
+    throw err;
+  }
   return dir;
 }
 const ROOT = findRepo();
