@@ -160,6 +160,7 @@ Your site is protected.
 
 ## Next steps
 
+- Site already running on this server behind nginx or Apache? [Protect a site that already runs on this server](/docs/v1/same-server/).
 - [Running behind Cloudflare](/docs/v1/cloudflare/) or another CDN or proxy, so HostWall sees real client IPs.
 - [Configuration reference](/docs/v1/configuration/): manage sites in a YAML file, set security headers and paranoia levels.
 - [Handling false alarms](/docs/v1/false-positives/).

@@ -11,6 +11,7 @@
     "---Guides---",
     "monitor-mode",
     "false-positives",
+    "same-server",
     "cloudflare",
     "https",
     "backups",

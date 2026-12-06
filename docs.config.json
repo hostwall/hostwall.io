@@ -40,6 +40,8 @@
           "description": "How HostWall's monitor, block and off modes work, how requests are scored, and how to roll out blocking safely." },
         { "title": "Handling false positives", "path": "false-positives", "source": "docs/false-positives.md",
           "description": "Find and fix false alarms in HostWall: monitor mode, reading why a request was blocked, Allow this exceptions and paranoia levels." },
+        { "title": "Site already on this server", "path": "same-server", "source": "docs/same-server.md",
+          "description": "Put HostWall in front of a WordPress, Magento or other site that already runs behind nginx or Apache on the same server: move the web server to a local port, HTTPS settings and real visitor addresses." },
         { "title": "Behind Cloudflare and CDNs", "path": "cloudflare", "source": "docs/cloudflare.md",
           "description": "Run HostWall behind Cloudflare, another CDN, a load balancer or a reverse proxy: trusted proxies, real client IPs and SSL mode Full (strict)." },
         { "title": "HTTPS certificates", "path": "https", "source": "docs/https.md",
