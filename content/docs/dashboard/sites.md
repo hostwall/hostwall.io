@@ -3,7 +3,10 @@ title: "Sites"
 description: "Add and edit protected sites in the HostWall dashboard, switch between off, monitor and block, and change config-file sites."
 source: "docs/dashboard.md"
 ---
-The Sites page lists every protected site with its domain and aliases, its upstream, its mode, its HTTPS certificate state and its traffic over the last 24 hours (requests, blocked, would block).
+The Sites page lists every protected site in one row: its domain, the app it runs and its app address, its status, its HTTPS state, its traffic over the last 24 hours (requests, blocked, would block, and a chart) and its mode. Click a row to open the site.
+
+- **Needs attention** at the top lists what to look at, with a fix for each: a site that only records attacks (**Switch to block**, after checking what it would have blocked), a site with inspection off (**Turn on monitoring**), an app that isn't answering, a certificate problem or a flood.
+- **Search** by domain, other name, app or app address, and **filter** by All, Blocking, Monitoring, Off or Problems. The search and filter are kept in the address, so you can bookmark them.
 
 - **Add site** opens a short form: domain, app address, what runs there, protection mode and HTTPS, with a connection check (DNS and app reachability) beside it. Everything else has safe defaults; **More settings** shows the other tabs. See [Add a site](/docs/v1/add-a-site/).
 - **A site's page** has tabs, with the site's status, the connection check and **Delete site** beside them:
@@ -17,10 +20,10 @@ The Sites page lists every protected site with its domain and aliases, its upstr
 
   **Save changes** saves every tab at once. If a setting can't be saved, the page opens the tab it's on. A tab can be linked to directly, for example `#/sites/shop.example.com?tab=limits`.
   See the [site options](/docs/v1/configuration/#sites) for what each one does.
-- **Off / Monitor / Block switch:** changes the site's mode immediately, on every site. **Monitor** logs attacks without blocking them; **Off** stops inspection (it asks you to confirm). See [Monitor vs block mode](/docs/v1/monitor-mode/).
+- **Off / Monitor / Block switch:** changes the site's mode immediately, from its row. **Monitor** logs attacks without blocking them; **Off** stops inspection (it asks you to confirm). See [Monitor vs block mode](/docs/v1/monitor-mode/).
 - **Edit** opens the site's page (see above), which also shows its status and traffic for the last 24 hours and links to its attacks, requests and analytics. A site's domain can't be changed; add a new site instead.
-- **Sites from the config file** can be edited too (including **What runs there**), except their domain, aliases, app address and HTTPS, which stay in the file. A file site with `tls: custom` and no `cert` file takes its certificate from here. Your changes are layered on top of the file and the card shows **Changed here**; the reset button goes back to the file's settings. See [File sites and dashboard sites](/docs/v1/configuration/#file-sites-and-dashboard-sites).
+- **Sites from the config file** can be edited too (including **What runs there**), except their domain, aliases, app address and HTTPS, which stay in the file. A file site with `tls: custom` and no `cert` file takes its certificate from here. Your changes are layered on top of the file and the row shows **Changed here**; the reset button goes back to the file's settings. See [File sites and dashboard sites](/docs/v1/configuration/#file-sites-and-dashboard-sites).
 - **Delete:** removes a dashboard site. HostWall stops answering for its hostnames. Sites from the config file are removed by deleting them from the file.
 
-A status badge flags problems such as an HTTPS certificate error, or inspection being off.
+The status column flags problems such as an app that isn't answering, an HTTPS certificate error, or inspection being off.
 

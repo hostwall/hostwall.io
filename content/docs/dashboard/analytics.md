@@ -9,7 +9,7 @@ The Analytics page shows who visits your sites, from where, and what needs your 
 - **Key numbers:** requests, visitors (distinct address and browser pairs), unique IP addresses and countries, the share blocked, 4xx and 5xx responses, average response time and data served.
 - **Live requests:** requests per second over the last minute, updated every 2 seconds. Blocked requests are the red line.
 - **Status codes** your sites answered. Click one to see those requests.
-- **Where visitors come from:** a world map of requests or blocked requests per country, with the top 10 listed. Click a country to see its requests.
+- **Where visitors come from:** a world map of requests or blocked requests per country, with the top 10 listed. Click a country to see its requests. Requests from local and private addresses (127.0.0.1, 10.x, 192.168.x) have no country and aren't on the map; if every request came from one, the map says so. Behind a load balancer or CDN, add it to `server.trusted_proxies` so HostWall sees the visitor's real address (see [Trusted proxies](/docs/v1/configuration/#trusted-proxies)).
 - **Browsers and bots:** browsers, search engine bots, scripts (such as curl) and security scanners, recognised from the user agent.
 - **Most requested paths** (blocked requests left out), **Referrers** (other sites that send you visitors) and **Sites**.
 
