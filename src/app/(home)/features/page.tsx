@@ -21,7 +21,7 @@ export default function FeaturesPage() {
         icon={<LayoutGrid />}
         eyebrow="Features"
         title="Everything HostWall does, in one place."
-        lead={`${countNow} features ship in v0.2 today. The other ${total - countNow} are on the roadmap, and every one of them will be free.`}
+        lead={`${countNow} features ship in v1.0 today. The other ${total - countNow} are on the roadmap, and every one of them will be free.`}
       >
         <nav aria-label="Feature groups" className="flex flex-wrap justify-center gap-2">
           {featureGroups.map((g) => (

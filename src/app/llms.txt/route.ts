@@ -23,7 +23,7 @@ Install: \`${site.install}\`
 - [Features](${site.url}/features/): everything HostWall does, and what is planned
 - [Download](${site.url}/download/): install on Linux, Docker, macOS, Windows, or from source
 - [Compare](${site.url}/compare/): HostWall compared with other self-hosted WAFs
-- [Roadmap](${site.url}/roadmap/): what is coming in v0.2, v0.3 and v1.0
+- [Roadmap](${site.url}/roadmap/): what is coming in v1.1, v1.2 and v2.0
 - [Security](${site.url}/security/): security defaults and vulnerability reporting
 - [Source code](${site.repo})
 

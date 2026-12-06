@@ -54,6 +54,7 @@ const platforms: Platform[] = [
       ['Config', '/etc/hostwall/hostwall.yaml'],
       ['Data', '/var/lib/hostwall'],
     ],
+    note: 'Re-running the script upgrades HostWall. To remove it: curl -fsSL https://www.hostwall.io/install | sh -s -- uninstall (add --purge to delete the config and data too).',
     docs: d('installation/install-script'),
   },
   {
@@ -65,7 +66,8 @@ const platforms: Platform[] = [
       {
         title: 'Start the container',
         code: `docker run -d --name hostwall \\
-  --restart unless-stopped \\
+  --restart unless-stopped --stop-timeout 30 \\
+  --log-opt max-size=10m --log-opt max-file=3 \\
   -p 80:80 -p 443:443 \\
   -p 127.0.0.1:9443:9443 \\
   -v hostwall-data:/var/lib/hostwall \\
@@ -77,7 +79,7 @@ const platforms: Platform[] = [
     facts: [
       ['Image', 'ghcr.io/hostwall/hostwall'],
       ['Platforms', 'linux/amd64, linux/arm64'],
-      ['Tags', 'latest, 0.2, 0.2.0'],
+      ['Tags', 'latest, 1.0, 1.0.0'],
       ['Volume', '/var/lib/hostwall'],
       ['CLI', 'docker exec hostwall hostwall …'],
     ],
@@ -128,7 +130,7 @@ const platforms: Platform[] = [
     steps: [
       {
         title: 'Download the archive and checksums',
-        code: `VERSION=v0.2.0
+        code: `VERSION=v1.0.0
 ARCH=amd64     # or arm64
 BASE="${releases}/download/$VERSION"
 curl -fLO "$BASE/hostwall_\${VERSION#v}_linux_\${ARCH}.tar.gz"
@@ -157,7 +159,7 @@ hostwall version`,
     steps: [
       {
         title: 'Clone and build',
-        body: 'Needs Go 1.26 or newer.',
+        body: 'Needs Go 1.27.4 or newer.',
         code: `git clone ${site.repo}.git
 cd hostwall
 make build`,
@@ -165,7 +167,7 @@ make build`,
       { title: 'Try it locally', body: 'Without a domain or certificates, using the local example config:', code: './bin/hostwall run --config examples/local/hostwall.yaml' },
     ],
     facts: [
-      ['Needs', 'Go 1.26+'],
+      ['Needs', 'Go 1.27.4+'],
       ['Output', 'bin/hostwall'],
       ['Cross-compile', 'GOOS=linux GOARCH=arm64 make build'],
     ],
@@ -279,7 +281,7 @@ export default function DownloadPage() {
               Releases are built by GitHub Actions and carry build-provenance attestations, so you can check any file came from this repository’s release workflow:
             </p>
             <div className="mt-4">
-              <CodeBlock code="gh attestation verify hostwall_0.2.0_linux_amd64.tar.gz --repo hostwall/hostwall" />
+              <CodeBlock code="gh attestation verify hostwall_1.0.0_linux_amd64.tar.gz --repo hostwall/hostwall" />
             </div>
             <Link href={d('installation/manual')} className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-fd-primary hover:underline">
               How to verify a download <ArrowRight className="size-4" />

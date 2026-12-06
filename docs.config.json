@@ -110,8 +110,8 @@
         { "title": "CLI", "path": "cli", "source": "docs/cli.md", "preamble": true, "sections": ["Common flags", "Running commands as root", "Exit codes"],
           "description": "The hostwall command-line interface: commands, common flags, running as root and exit codes.",
           "items": [
-            { "title": "run, validate, reload, status", "path": "cli/server", "source": "docs/cli.md", "sections": ["run", "validate", "reload", "status"],
-              "description": "hostwall run, validate, reload and status: start HostWall, check and apply configuration, and see what's running." },
+            { "title": "run, validate, reload, status, health", "path": "cli/server", "source": "docs/cli.md", "sections": ["run", "validate", "reload", "status", "health"],
+              "description": "hostwall run, validate, reload, status and health: start HostWall, check and apply configuration, see what's running, and health checks (hostwall health, GET /healthz)." },
             { "title": "site", "path": "cli/site", "source": "docs/cli.md", "sections": ["site"],
               "description": "hostwall site: list, add, remove and change the mode of protected sites from the command line." },
             { "title": "logs", "path": "cli/logs", "source": "docs/cli.md", "sections": ["logs"],

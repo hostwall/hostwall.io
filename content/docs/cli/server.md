@@ -1,6 +1,6 @@
 ---
-title: "run, validate, reload, status"
-description: "hostwall run, validate, reload and status: start HostWall, check and apply configuration, and see what's running."
+title: "run, validate, reload, status, health"
+description: "hostwall run, validate, reload, status and health: start HostWall, check and apply configuration, see what's running, and health checks (hostwall health, GET /healthz)."
 source: "docs/cli.md"
 ---
 ## run
@@ -97,4 +97,14 @@ api.example.com  monitor  localhost:8080         dashboard  5120          0     
 ```
   dashboard: initial password not changed yet (see /var/lib/hostwall/initial-admin.txt)
 ```
+
+## health
+
+Exit `0` if HostWall is running (it wrote a heartbeat in the last 30 seconds), `1` if not. Meant for scripts and the Docker image's health check, which has no curl.
+
+```sh
+sudo hostwall health && echo up
+```
+
+For uptime monitors and load balancers, HostWall also answers `GET /healthz` on the dashboard address and, when it is on, the metrics address: `200 {"status":"ok","version":"v1.0.0"}` when it is up and its database answers, `503` otherwise. It needs no sign-in. Example: `curl -k https://127.0.0.1:9443/healthz`.
 

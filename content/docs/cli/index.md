@@ -15,6 +15,7 @@ hostwall <command> [flags]
 | [`validate`](/docs/v1/cli/server/#validate) | Check the configuration file |
 | [`reload`](/docs/v1/cli/server/#reload) | Apply configuration changes to a running HostWall |
 | [`status`](/docs/v1/cli/server/#status) | Show whether HostWall is running, its sites and recent traffic |
+| [`health`](/docs/v1/cli/server/#health) | Exit 0 if HostWall is running (for Docker and scripts); see also `GET /healthz` |
 | [`site`](/docs/v1/cli/site/) | Add, list, remove or change protected sites |
 | [`logs`](/docs/v1/cli/logs/) | Show security events (blocked and monitored requests) |
 | [`backup`](/docs/v1/cli/backup/#backup) | Write config, data and certificates to one file |

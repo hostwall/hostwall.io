@@ -8,7 +8,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = pageMeta({
   title: "Roadmap",
   imageTitle: "HostWall Roadmap: What’s Coming Next",
-  description: "What is planned for HostWall: the rest of the protection features in v0.2 (bot challenges, flood protection, alerts), a new detection engine in v0.3, and clustering in v1.0. All free.",
+  description: "What is planned for HostWall after v1.0: the rest of the protection features in v1.1, a new detection engine and alerts in v1.2, and clustering in v2.0. All free.",
   path: '/roadmap/',
   eyebrow: "Roadmap",
 });
@@ -17,7 +17,7 @@ type Phase = { v: string; when: string; title: string; goal: string; icon: React
 
 const phases: Phase[] = [
   {
-    v: 'v0.1',
+    v: 'v1.0',
     when: 'Done',
     title: 'Foundation',
     goal: 'Install HostWall on a server and protect a site in five minutes, using only the docs.',
@@ -36,10 +36,10 @@ const phases: Phase[] = [
     ],
   },
   {
-    v: 'v0.2',
+    v: 'v1.0 + v1.1',
     when: 'Now',
     title: 'Protection',
-    goal: 'Every everyday protection feature other self-hosted WAFs offer, all free. v0.2.0 ships rate limits, IP and country rules, sticky load balancing, analytics and the audit log.',
+    goal: 'Every everyday protection feature other self-hosted WAFs offer, all free. v1.0.0 ships rate limits, flood protection, visitor checks, verified bots, IP, country and ASN rules, automatic bans, password gates, health checks, your own certificates, CORS, redirects, error pages, the audit log and rule packs for WordPress, Magento and six more apps. v1.1 adds the rest.',
     icon: <ShieldCheck />,
     current: true,
     items: [
@@ -58,7 +58,7 @@ const phases: Phase[] = [
     ],
   },
   {
-    v: 'v0.3',
+    v: 'v1.2',
     when: 'Later',
     title: 'Intelligence',
     goal: 'Best-in-class detection, proven in a public benchmark anyone can rerun.',
@@ -75,7 +75,7 @@ const phases: Phase[] = [
     ],
   },
   {
-    v: 'v1.0',
+    v: 'v2.0',
     when: 'Later',
     title: 'Scale',
     goal: 'Ready for hosting companies and large setups, with an external security audit.',

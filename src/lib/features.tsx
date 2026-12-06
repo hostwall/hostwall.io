@@ -47,8 +47,8 @@ import type { Status } from '@/components/marketing';
 export type Feature = { icon: ReactNode; title: string; body: string; status: Status; doc?: string };
 export type FeatureGroup = { id: string; icon: ReactNode; title: string; lead: string; items: Feature[] };
 
-// The full feature list. "now" ships today (v0.2); "next" is coming next;
-// "later" is on the roadmap (v0.3 to v1.0). Keep in step with ROADMAP.md.
+// The full feature list. "now" ships today (v1.0); "next" is coming next;
+// "later" is on the roadmap (v1.2 to v2.0). Keep in step with ROADMAP.md.
 export const featureGroups: FeatureGroup[] = [
   {
     id: 'protection',
