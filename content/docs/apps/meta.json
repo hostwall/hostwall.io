@@ -1,0 +1,14 @@
+{
+  "title": "Protecting your app",
+  "pages": [
+    "index",
+    "wordpress",
+    "magento",
+    "drupal",
+    "joomla",
+    "prestashop",
+    "opencart",
+    "laravel",
+    "nextcloud"
+  ]
+}

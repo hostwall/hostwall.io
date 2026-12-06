@@ -3,7 +3,7 @@ title: "Requests"
 description: "See every request your sites received in the HostWall dashboard: live updates, filters, details and cURL replay."
 source: "docs/dashboard.md"
 ---
-The Requests page shows every request your sites received, newest first: time, status, method and path, result (**Allowed**, **Blocked**, **Would block** or **Error**), time taken, site and client IP.
+The Requests page shows every request your sites received, newest first: time, status, method and path, result (**Allowed**, **Blocked**, **Would block**, **Checked** or **Error**), time taken, site and client IP.
 
 - **Live:** new requests appear at the top every few seconds. Click **Live** to pause.
 - **Filters:** site, status class (2xx to 5xx), result and method, and a search box that matches the path, user agent, request ID or an exact IP. Filters are kept in the URL, so you can bookmark or share a view.

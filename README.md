@@ -4,7 +4,7 @@ The source of [www.hostwall.io](https://www.hostwall.io): the landing page and t
 
 Built with [Next.js](https://nextjs.org), [Fumadocs](https://fumadocs.dev) and [Tailwind CSS](https://tailwindcss.com).
 
-> The docs **text** lives in the main repository, in [`hostwall/hostwall/docs`](https://github.com/hostwall/hostwall/tree/main/docs), so a change to HostWall and its docs land in the same pull request. This repo holds the site: design, navigation and build.
+> The docs **text** lives in the main repository, in [`hostwall/hostwall/docs`](https://github.com/hostwall/hostwall/tree/master/docs), so a change to HostWall and its docs land in the same pull request. This repo holds the site: design, navigation and build.
 
 ## Develop
 

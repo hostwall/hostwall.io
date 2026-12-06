@@ -105,7 +105,7 @@ export default function SecurityPage() {
         </div>
         <p className="mt-6 text-sm text-fd-muted-foreground">
           Until v1.0, only the latest release gets security fixes. The full policy is in{' '}
-          <a href={`${site.repo}/blob/main/SECURITY.md`} target="_blank" rel="noreferrer noopener" className="text-fd-primary hover:underline">
+          <a href={`${site.repo}/blob/master/SECURITY.md`} target="_blank" rel="noreferrer noopener" className="text-fd-primary hover:underline">
             SECURITY.md
           </a>
           .

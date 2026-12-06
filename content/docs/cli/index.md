@@ -20,6 +20,7 @@ hostwall <command> [flags]
 | [`backup`](/docs/v1/cli/backup/#backup) | Write config, data and certificates to one file |
 | [`restore`](/docs/v1/cli/backup/#restore) | Restore from a backup file |
 | [`admin reset`](/docs/v1/cli/admin/) | Give `admin` a new random password and turn 2FA off, for example after losing your phone |
+| [`hash-password`](#hash-password) | Hash a password for a site's password gate |
 | [`upgrade`](/docs/v1/cli/upgrade/#upgrade) | Upgrade to the latest signed release |
 | [`version`](/docs/v1/cli/upgrade/#version) | Print version information |
 | `help` | Show the command list |

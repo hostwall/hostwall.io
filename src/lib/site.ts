@@ -11,9 +11,9 @@ export const site = {
   sponsor: 'https://github.com/sponsors/ckgiri',
   tagline: 'The open-source web application firewall in one file',
   // Home page title and description: what people search for, in plain words.
-  title: 'HostWall: Open-Source Self-Hosted Web Application Firewall (WAF)',
+  title: 'HostWall – Open-Source Web Application Firewall (WAF)',
   description:
-    'HostWall is a free, open-source, self-hosted web application firewall. Block SQL injection, XSS and bad bots, get automatic HTTPS and a simple dashboard.',
+    'HostWall is an open-source, self-hosted Web Application Firewall (WAF) designed to protect websites, applications, and APIs from malicious traffic.',
 };
 
 type Item = { path: string; source: string; items?: Item[] };

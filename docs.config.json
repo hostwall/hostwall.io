@@ -2,7 +2,7 @@
   "site": "https://www.hostwall.io",
   "version": "v1",
   "repo": "https://github.com/hostwall/hostwall",
-  "branch": "main",
+  "branch": "master",
   "docsDir": "docs",
   "home": "introduction",
   "sections": [
@@ -48,6 +48,31 @@
           "description": "Back up HostWall to one file, schedule backups, restore, and move HostWall to a new server." },
         { "title": "Upgrading", "path": "upgrading", "source": "docs/upgrading.md",
           "description": "Upgrade HostWall with signed releases and automatic rollback, for every install method." }
+      ]
+    },
+    {
+      "title": "Apps",
+      "items": [
+        { "title": "Protecting your app", "path": "apps", "source": "docs/apps.md", "preamble": true, "sections": ["Turning it on", "How the rules behave", "Telling us about a problem"],
+          "description": "Rules made for WordPress, Magento, Drupal, Joomla, PrestaShop, OpenCart, Laravel and Nextcloud: sensitive files blocked, admin editors kept working, login forms rate-limited.",
+          "items": [
+            { "title": "WordPress and WooCommerce", "path": "apps/wordpress", "source": "docs/apps.md", "sections": ["WordPress and WooCommerce"],
+              "description": "Protect WordPress and WooCommerce with HostWall: block wp-config.php, PHP in uploads and user enumeration, keep the editors working, and rate-limit wp-login.php." },
+            { "title": "Magento 2", "path": "apps/magento", "source": "docs/apps.md", "sections": ["Magento 2 and Adobe Commerce"],
+              "description": "Protect Magento 2 and Adobe Commerce with HostWall: block app/etc/env.php and other private folders, keep Page Builder working, and rate-limit customer logins." },
+            { "title": "Drupal", "path": "apps/drupal", "source": "docs/apps.md", "sections": ["Drupal"],
+              "description": "Protect Drupal with HostWall: block settings.php and source files, keep the content editors working, and rate-limit user logins." },
+            { "title": "Joomla", "path": "apps/joomla", "source": "docs/apps.md", "sections": ["Joomla"],
+              "description": "Protect Joomla with HostWall: block configuration.php, install and log folders, and keep the article editor working." },
+            { "title": "PrestaShop", "path": "apps/prestashop", "source": "docs/apps.md", "sections": ["PrestaShop"],
+              "description": "Protect PrestaShop with HostWall: block parameters.php and private folders, keep the product editor working, and rate-limit logins." },
+            { "title": "OpenCart", "path": "apps/opencart", "source": "docs/apps.md", "sections": ["OpenCart"],
+              "description": "Protect OpenCart with HostWall: block config.php, system and storage folders, and keep the product editor working." },
+            { "title": "Laravel", "path": "apps/laravel", "source": "docs/apps.md", "sections": ["Laravel"],
+              "description": "Protect Laravel apps with HostWall: block .env files, Ignition and Debugbar, logs and vendor, and rate-limit login and password reset." },
+            { "title": "Nextcloud", "path": "apps/nextcloud", "source": "docs/apps.md", "sections": ["Nextcloud"],
+              "description": "Protect Nextcloud with HostWall: block the data and config folders and rate-limit logins, with calendar and contacts sync still working." }
+          ] }
       ]
     },
     {

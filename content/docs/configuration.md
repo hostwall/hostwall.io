@@ -9,6 +9,7 @@ HostWall works without a config file: the defaults are safe, and you can add sit
 - [`server`](#server): listeners, dashboard, data, trusted proxies, limits
 - [`tls`](#tls): automatic HTTPS
 - [`defaults`](#defaults): values for sites that don't set their own
+- [`challenge`](#challenge) and [`bans`](#bans): visitor checks and automatic bans
 - [`sites`](#sites): the websites and APIs you protect
 - [Modes](#modes), [paranoia levels](#paranoia-levels), [fail open or closed](#fail-open-or-closed), [security header presets](#security-header-presets), [trusted proxies](#trusted-proxies)
 - [File sites and dashboard sites](#file-sites-and-dashboard-sites)
@@ -68,6 +69,7 @@ server:
   body_inspect_limit: 1MB
   event_retention_days: 30
   geoip: auto
+  asn: auto
 ```
 
 | Key | Type | Default | Notes |
@@ -84,6 +86,7 @@ server:
 | `request_log` | bool | `true` | Record every request (clean or not) for the dashboard's **Requests** page. See [Request log](#request-log). Can be changed in **Settings**. |
 | `request_log_days` | integer | `3` | How long the request log is kept, `1` to `90` days. |
 | `geoip` | `auto`, `off` or path | `auto` | Where countries come from. See [Geolocation](#geolocation). Restart to apply. |
+| `asn` | `auto`, `off` or path | `auto` | Where network numbers come from, for network access rules. See [Networks (ASN)](#networks-asn). Restart to apply. |
 
 ### Dashboard access
 
@@ -126,6 +129,16 @@ HostWall shows the country of each visitor and lets you block whole countries. I
 Countries are looked up in the background when a request is recorded, so they cost nothing on the request path. The one exception is a country rule, which costs well under a microsecond per request. Private and unknown addresses have no country.
 
 The DB-IP Lite database is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The dashboard credits it on the Analytics page.
+
+### Networks (ASN)
+
+Access rules can block or check a whole network by its number (ASN), such as a hosting provider that keeps sending scans. HostWall finds an address's network in a second local database, with the same built-in reader.
+
+- `auto` (the default): nothing is downloaded until you add the first network rule. Then HostWall downloads the free [DB-IP ASN Lite](https://db-ip.com/db/lite.php) database (about 8 MB) into `<data_dir>/geoip/` and keeps it up to date like the country database. Network rules start working once it's there, usually within a minute.
+- `off`: network rules can't be created and existing ones don't apply.
+- A path to your own `.mmdb` ASN database, such as GeoLite2 ASN. HostWall reloads it when the file changes.
+
+The DB-IP ASN Lite database is also licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### Body inspection limit
 
@@ -172,7 +185,7 @@ A site gets a certificate when **all** of these are true:
 - the site's `tls` is `auto` (the default);
 - the hostname is a public name: it contains a dot, isn't an IP address or wildcard, and doesn't end in `.localhost`, `.local`, `.test`, `.internal`, `.lan`, `.home.arpa`, `.example`, `.invalid`, `.intranet` or `.corp`.
 
-Sites that don't meet these conditions are served over plain HTTP, without a redirect.
+Sites that don't meet these conditions are served over plain HTTP, without a redirect. A site with `tls: custom` uses your own certificate instead and isn't limited to public names: see [Using your own certificate](/docs/v1/https/#using-your-own-certificate).
 
 Wildcard certificates and the DNS challenge are planned for v0.2.
 
@@ -203,6 +216,61 @@ Write these values in lowercase: `open`, not `Open`.
 
 ---
 
+## challenge
+
+How visitors are checked when a site has `challenge: all` or an [access rule](/docs/v1/dashboard/access-rules/) asks for a check. See [Visitor checks](#visitor-checks).
+
+```yaml
+challenge:
+  provider: pow        # pow (built in), turnstile or hcaptcha
+  difficulty: 18       # pow only
+  valid_for: 1h        # how long a visitor who passed isn't asked again
+  # site_key: ...      # turnstile and hcaptcha
+  # secret_key: ...
+```
+
+| Key | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `provider` | `pow`, `turnstile`, `hcaptcha` | `pow` | `pow` is built in and needs no account: the browser solves a small proof-of-work puzzle by itself. `turnstile` uses [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) and `hcaptcha` uses [hCaptcha](https://www.hcaptcha.com/); both need a site key and secret key from that service. |
+| `difficulty` | `12` to `24` | `18` | How much work the built-in puzzle takes. Each step up doubles it: `18` takes a fraction of a second on a laptop and about a second on an older phone. |
+| `valid_for` | duration, `5m` to `168h` | `1h` | How long a visitor who passed isn't asked again, written like `30m`, `1h` or `24h`. |
+| `site_key`, `secret_key` | text | | For `turnstile` and `hcaptcha`. Keep the secret key out of version control, or set it in the dashboard instead. |
+
+**Settings → Visitor check** in the dashboard can change all of these. A value saved there takes precedence over the file, and **Use config file** goes back to it.
+
+---
+
+## bans
+
+HostWall bans an address by itself when it misbehaves: it adds a temporary block rule for the address on every site. Bans are on by default.
+
+```yaml
+bans:
+  attacks: 20       # blocked attacks within the window; 0 is off
+  not_found: 100    # "not found" answers within the window; 0 is off
+  window: 10m
+  duration: 1h      # how long a ban lasts
+```
+
+| Key | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `attacks` | `0`, or `3` to `10000` | `20` | Requests from one address blocked as attacks (by the attack rules) within `window`. |
+| `not_found` | `0`, or `10` to `100000` | `100` | Answers of 404 or 410 to one address within `window`: scanners probing for files get many. |
+| `window` | duration, `1m` to `24h` | `10m` | The time the counts cover. |
+| `duration` | duration, `1m` to `720h` | `1h` | How long a ban lasts. |
+
+Without a `bans` section the defaults apply. With one, a limit you leave out is off, so `bans: {attacks: 10}` bans only for attacks. Set both limits to `0` to turn bans off.
+
+- Only sites in **block** mode count. Monitor mode never bans anyone.
+- [Verified search engines](#bots) and always-allowed addresses are never counted, so a crawler following old links isn't banned for its 404s.
+- If an address already has a rule for all sites (say, one you made to check its visitors), HostWall leaves it alone.
+- A ban applies within a second, without reloading anything else. It appears on the Access rules page as **Banned**, with the reason in the note, and on the Activity page as **Banned an address**. Deleting the rule ends the ban early, and the address is counted afresh.
+- Requests from a banned address appear on the Attacks page as **IP on block list**.
+
+**Settings → Automatic bans** in the dashboard can change all of these. A value saved there takes precedence over the file, and **Use config file** goes back to it.
+
+---
+
 ## sites
 
 A list of sites. Each site is one website or API, reached by one or more hostnames.
@@ -219,6 +287,15 @@ sites:
     headers: basic
     compress: true
     rate_limit: 600          # requests a minute per IP address; 0 = off
+    challenge: "off"         # "all" checks every visitor first
+    flood_threshold: 1000    # requests a second; over it, check every visitor
+    bots:
+      ai_crawlers: block     # allow (default) or block
+      seo_tools: allow       # allow (default) or block
+      fake_bots: block       # block (default) or allow
+    rate_limits:             # stricter limits for some paths
+      - { path: /login, requests: 10, per: minute, methods: [POST] }
+      - { path: /api, requests: 50, per: second }
     # Reverse proxy
     host_header: ""          # "" = the visitor's host, "upstream", or a hostname
     timeout: 60              # seconds to wait for the app; 0 = no limit
@@ -232,22 +309,33 @@ sites:
 | --- | --- | --- | --- |
 | `domain` | hostname | required | The site's main hostname. Lowercased; a trailing dot is removed. Each hostname can belong to only one site. |
 | `aliases` | list of hostnames | `[]` | More hostnames for the same site, such as `www.example.com`. Each gets its own certificate. |
-| `upstream` | upstream, or a list | required | Where your app listens: `localhost:3000`, `http://10.0.0.5:8080` or `https://app.internal`. With several upstreams, requests are shared between them (see `load_balance`). There are no health checks yet. |
+| `upstream` | upstream, or a list | required | Where your app listens: `localhost:3000`, `http://10.0.0.5:8080` or `https://app.internal`. With several upstreams, requests are shared between them (see `load_balance`), and one that stops answering is skipped (see [Health checks and failover](#health-checks-and-failover)). |
 | `mode` | `monitor`, `block`, `off` | `defaults.mode` | See [Modes](#modes). |
 | `paranoia` | `1` to `4` | `defaults.paranoia` | See [Paranoia levels](#paranoia-levels). |
+| `app` | `wordpress`, `magento`, `drupal`, `joomla`, `prestashop`, `opencart`, `laravel`, `nextcloud` | none | Rules made for the app the site runs: blocks for its sensitive files, exceptions for its admin editors and login rate limits. See [Protecting WordPress, Magento and other apps](/docs/v1/apps/). |
 | `fail` | `open`, `closed` | `defaults.fail` | See [Fail open or closed](#fail-open-or-closed). |
-| `tls` | `auto`, `off` | `auto` | `auto`: get a certificate and redirect HTTP to HTTPS. `off`: plain HTTP only, for example behind another proxy that handles TLS. |
+| `tls` | `auto`, `custom`, `off` | `auto` | `auto`: get a certificate from Let's Encrypt and redirect HTTP to HTTPS. `custom`: use your own certificate (from `cert` and `key`, or uploaded in the dashboard) and redirect the names it covers. `off`: plain HTTP only, for example behind another proxy that handles TLS. |
+| `cert`, `key` | paths | none | Your own certificate (PEM, with intermediates) and its private key, for `tls: custom`; setting them implies it. Relative to the config file. Read at startup and on reload. See [Using your own certificate](/docs/v1/https/#using-your-own-certificate). |
 | `headers` | `basic`, `strict`, `off` | `defaults.headers` | See [Security header presets](#security-header-presets). |
 | `compress` | bool | `defaults.compress` | See [Compression](#compression). |
 | `skip_paths` | list of paths | `[]` | Paths passed to your app **without inspection**, such as a health check or a webhook from a service you trust. A path matches itself and everything below it: `/healthz` matches `/healthz` and `/healthz/deep` but not `/healthzX`. The request path is normalised first, so `/healthz/../admin` is still inspected. At most 50 paths; `/` isn't allowed (use `mode: off`). |
 | `inspect_static` | bool | `false` | Also inspect static files. By default, simple `GET` and `HEAD` requests for files such as `.css`, `.js`, `.png` or `.woff2`, with no query string and no body, skip the WAF to save CPU. Turn this on if your app generates responses under such extensions. |
 | `log_requests` | bool | `true` | Record this site's requests in the [request log](#request-log). |
 | `rate_limit` | integer | `0` (off) | The most requests one IP address may make per minute, `10` to `1000000`. See [Rate limiting](#rate-limiting). |
+| `challenge` | `off`, `all` | `off` | `all` asks every visitor to pass a short browser check before they reach the site. See [Visitor checks](#visitor-checks). |
+| `flood_threshold` | integer | `0` (off) | Flood protection: when the whole site gets more requests than this in one second, every new visitor is checked for 10 minutes. `10` to `10000000`. See [Flood protection](#flood-protection). |
+| `password` | map | none | Ask for a user name and password before visitors reach the site or some of its paths. See [Password gate](#password-gate). |
+| `bots` | map | see notes | What to do with well-known crawlers: `ai_crawlers` (`allow` or `block`, default `allow`), `seo_tools` (`allow` or `block`, default `allow`) and `fake_bots` (`block` or `allow`, default `block`). See [Bots](#bots). |
+| `rate_limits` | list | `[]` | Stricter limits for paths, such as a login page. Each has a `path`, `requests` (`1` to `1000000`), `per` (`second`, `minute` or `hour`, default `minute`) and optional `methods` such as `[POST]`. At most 20. See [Limits for paths](#limits-for-paths). |
 | `host_header` | `""`, `upstream` or hostname | `""` | The `Host` header sent to your app. `""` sends the visitor's host (what most apps expect). `upstream` sends the host of the upstream address, for hosted services that only answer to their own name. Any other value, such as `internal.example.com`, is sent as written. |
 | `tls_skip_verify` | bool | `false` | Accept any certificate from an `https://` upstream, for an app on your own network with a self-signed certificate. Traffic is still encrypted, but not protected against someone in the middle, so only use it on a network you trust. |
 | `timeout` | seconds | `0` (no limit) | How long to wait for your app to start answering, `0` to `3600`. After that the visitor gets a `502` "Website unavailable" page. Long downloads and WebSockets are not cut off once the answer has started. |
 | `max_body` | size | `""` (no limit) | The largest request body accepted, such as `10MB`. Bigger requests get a `413` "Request too large" page and never reach your app. At least `1KB`. This is separate from `server.body_inspect_limit`, which only limits how much of the body the WAF reads. |
 | `load_balance` | `round_robin`, `ip_hash` | `round_robin` | How requests are shared between several upstreams. `round_robin` takes turns. `ip_hash` always sends the same visitor (IP address) to the same upstream, for apps that keep sessions in memory. |
+| `error_pages` | map | none | Your own HTML files in place of HostWall's pages (blocked, too many requests, website unavailable, ...). See [Error pages](#error-pages). |
+| `cors` | map | none | Let web pages on other sites call this one from the browser. See [CORS](#cors). |
+| `redirects` | list | none | Send visitors from one address to another before the request reaches your app. See [Redirects](#redirects). |
+| `health_check` | map | none | Ask each upstream for a page now and then (`path`, and `interval` in seconds, default 10) and send no traffic to one that stops answering. See [Health checks and failover](#health-checks-and-failover). |
 | `request_headers` | list | `[]` | Headers changed on the way to your app: `"Name: value"` sets a header, `"-Name"` removes one. At most 30. `Host`, `Content-Length`, `Transfer-Encoding`, `Connection`, `Upgrade` and other hop-by-hop headers can't be changed. |
 | `response_headers` | list | `[]` | The same, on the way back to the visitor, for example `"-X-Powered-By"` to hide what your app runs on. Applied after the [security header preset](#security-header-presets), so a rule here wins. |
 
@@ -258,7 +346,7 @@ Notes:
 - Wildcard hostnames such as `*.example.com` pass validation but **don't match any requests yet**. List each hostname in `aliases` instead.
 - An `https://` upstream must have a certificate that is valid for its hostname, unless `tls_skip_verify` is on.
 - WebSockets and HTTP/2 work without any setting.
-- For sites from the config file, the dashboard can change `rate_limit` (it's a protection setting) but not the reverse proxy settings, which stay in the file like `upstream`.
+- For sites from the config file, the dashboard can change `rate_limit`, `rate_limits`, `challenge`, `flood_threshold`, `bots` and `password` (they're protection settings) but not the reverse proxy settings, which stay in the file like `upstream`.
 
 ### What HostWall sends to your app
 
@@ -299,6 +387,212 @@ With `rate_limit` set, HostWall counts the requests each IP address makes to the
 - In **monitor** mode its requests go through and are only recorded.
 
 The first request over the limit each minute is recorded on the Attacks page as **Rate limit exceeded**; the rest are refused the same way without filling the log. Addresses with an "Always allow" [access rule](/docs/v1/dashboard/access-rules/) are never limited, and a site that is `off` isn't limited either. The limit applies to every request, including static files, so leave room for pages that load many images or scripts: 600 a minute (10 a second) is a reasonable start for a website, less for a login page or an API.
+
+### Limits for paths
+
+`rate_limits` adds stricter limits for parts of a site, to slow down password guessing on a login page or scraping of an API:
+
+```yaml
+rate_limits:
+  - path: /login
+    requests: 10
+    per: minute
+    methods: [POST]      # only count form submissions; leave out for all methods
+  - path: /wp-login.php
+    requests: 5
+    per: minute
+  - path: /api
+    requests: 20
+    per: second
+```
+
+- A path covers itself and everything below it, like `skip_paths`: `/api` matches `/api` and `/api/orders` but not `/apidocs`. The request path is normalised first, so `/api/../login` counts as `/login`.
+- When several rules match, only the most specific counts the request: the longest path, and a rule for some methods before a rule for all of them.
+- Each rule is counted on its own, per IP address, in clock seconds, minutes or hours. A request also counts towards the site-wide `rate_limit`, and going over either one refuses it.
+- In block mode a visitor over the limit gets the `429` page with a `Retry-After` header until the window ends. The Attacks page shows which path's limit was hit.
+
+## Visitor checks
+
+A visitor check (a challenge) makes sure a visitor is a person using a real browser before they reach the site. Turn it on for every visitor of a site with `challenge: all` (or **Check every visitor** on the site page), or for some visitors with an access rule that **checks** an address, a range or a country instead of blocking it.
+
+1. A visitor without a pass gets the check page, with status `403` and an `X-Hostwall-Challenge: 1` header.
+2. With the built-in check, their browser solves a small puzzle by itself and continues, usually within a second. With Turnstile or hCaptcha, they complete the widget (often without clicking).
+3. HostWall sets the `hw_clear` cookie and sends them back to the page they asked for. The cookie is signed, lasts for `valid_for`, and only works for that site, the same browser and the same network (the same IPv4 /24 or IPv6 /64). HostWall removes it before the request reaches your app.
+
+Things to know:
+
+- **Scripts and API clients can't pass a check**, because they don't run JavaScript. Don't turn on `challenge: all` for an API, or add its paths to `skip_paths`, which also skip the check. Always-allowed addresses are never checked.
+- Checks apply in **monitor** and **block** mode. A site that is `off` never checks.
+- A form sent without a pass loses its data: the visitor is checked and then sent to the site's home page. They normally pass when they first open the page with the form.
+- Search engines can't pass a check either. Verified good bots skip the check in a later version; until then, avoid `challenge: all` on pages you want indexed, except during an attack.
+- The answer goes to `/.hostwall/challenge` on the site itself. That path never reaches your app.
+- Requests that got the check page show as **Checked** on the Requests page.
+- The key that signs passes is created on first start and stored in the database, so passes survive restarts and work on every server that shares the database.
+
+### Flood protection
+
+With `flood_threshold` set, HostWall counts all of a site's requests each second. When a second goes over the threshold, the site checks every new visitor for 10 minutes, and each second over the threshold extends that. Visitors who already passed a check keep using the site. The bots behind the flood, which can't pass, get the small check page instead of reaching your app.
+
+- Choose a threshold well above your busiest real traffic: a site that normally peaks at 50 requests a second might use `500`.
+- Each flood is recorded on the **Activity** page, the site is marked on the **Sites** page, and the top bar shows **Flood on** the site. **Stop checking** on the site page, or in the top bar, ends it early.
+- The count is kept by each HostWall server on its own.
+
+Per-address [rate limits](#rate-limiting) still apply first, so a single address sending too much gets `429` either way.
+
+### Under attack mode
+
+**I'm under attack** in the dashboard's top bar checks every new visitor of every site, for 1 hour, 6 hours, 24 hours or until you turn it off. Use it when a flood hits sites without flood protection, or when attacks keep getting through. The top bar shows that it's on and how long is left; click it to turn it off. Turning it on or off is recorded on the Activity page, and it applies to every server that shares the database.
+
+## Health checks and failover
+
+With several upstreams, HostWall keeps traffic away from one that's down.
+
+**Always on:** when an upstream refuses the connection or can't be reached, it gets no traffic for 5 seconds, then 10, 20 and so on up to a minute while it keeps failing, and is tried again after each pause. A request that has no body (a page view, say) is sent to another upstream straight away, so the visitor doesn't notice; nothing had reached the failed upstream. A request with a body (a form, an upload) gets "Website unavailable", because its body can't be sent twice.
+
+**Health checks** also notice an app that accepts connections but has stopped working:
+
+```yaml
+sites:
+  - domain: shop.example.com
+    upstream: [10.0.0.5:3000, 10.0.0.6:3000]
+    health_check:
+      path: /healthz     # any page; an answer below 500 counts as up
+      interval: 10       # seconds between checks, 2 to 3600
+```
+
+- Each upstream is asked for `path` every `interval` seconds, with the site's host header and the user agent `HostWall health check`. It has 5 seconds to answer (or the interval, if shorter).
+- An answer below 500 means up, so a redirect to a login page or a 404 is fine. An error from 500 up, a refused connection or no answer counts as a failure.
+- After 2 failures in a row the upstream gets no traffic; one good answer brings it back.
+- With a health check, only a good check brings an upstream back, not the pause above.
+
+When every upstream is down, requests still go to the usual one, in case it's back, and visitors get "Website unavailable" (502) otherwise.
+
+The Sites page shows each upstream with a green or red dot and the reason it's down, and the Overview page shows **Needs attention**. The log says `app address is down` and `app address is back up`. Health checks also help with a single upstream: you see that the app is down before your visitors tell you.
+
+`health_check` is a proxy setting: dashboard sites change it on the site page, config-file sites in the file.
+
+## Redirects
+
+`redirects` sends visitors from old addresses to new ones, without your app being involved.
+
+```yaml
+sites:
+  - domain: example.com
+    aliases: [www.example.com]
+    upstream: localhost:3000
+    redirects:
+      - from: /old-page
+        to: /new-page                         # 301 (permanent) by default
+      - from: /blog/*
+        to: https://blog.example.com/*        # carries the rest of the path
+        status: 302
+      - from: www.example.com/*
+        to: https://example.com/*             # www to the bare domain
+```
+
+- **from** is a path (`/old-page`, matched exactly) or a prefix ending in `/*` (`/blog/*` matches everything below `/blog/`). Start it with one of the site's hostnames (`www.example.com/*`) to redirect only that name.
+- **to** is a path on the same site or a full address starting with `https://` or `http://`. A `*` at its end is replaced by what the `*` in `from` matched.
+- **status** is 301 (permanent, the default), 302 (temporary), 307 or 308 (like 302 and 301, but the browser keeps the method and body of a form).
+- The query string is kept (`/old-page?ref=x` goes to `/new-page?ref=x`) unless `to` has its own.
+- When several rules match, the ones for the visitor's hostname win over the others, then an exact path wins over a prefix, then the longest prefix wins.
+- Rules that would send visitors in circles (`/* → /new/*`, or a `to` the same `from` matches) are refused, and so are targets like `//other.site`. What a `*` matched can't change the host of the target.
+- Redirects apply after access rules, rate limits and visitor checks, so a blocked visitor is still blocked. Up to 1,000 per site.
+
+`redirects` is a proxy setting: dashboard sites change it on the site page (one per line: from, to and an optional status), config-file sites in the file.
+
+## CORS
+
+`cors` lets a web page on another site call this one from the browser, for example a single-page app on `app.example.com` that uses an API on `api.example.com`. HostWall answers the browser's preflight checks itself and sets the `Access-Control-*` headers, so your app doesn't need to.
+
+```yaml
+sites:
+  - domain: api.example.com
+    upstream: localhost:8080
+    cors:
+      origins: [https://app.example.com, https://*.example.com]
+      paths: [/api]               # leave out for the whole site
+      credentials: true           # allow cookies and HTTP authentication
+      headers: [Content-Type, Authorization]   # leave out to allow what the page asks for
+      expose: [X-Total-Count]     # response headers the page may read
+      methods: [GET, POST]        # default: GET, HEAD, POST, PUT, PATCH, DELETE
+      max_age: 600                # seconds the browser may remember a preflight
+```
+
+- **origins:** `https://app.example.com` (scheme and hostname, with a port if it isn't the usual one), `https://*.example.com` (every subdomain, not `example.com` itself) or `*` (any site). `*` can't be combined with `credentials`, which would let every website on the internet act as the signed-in visitor.
+- On the paths it covers, HostWall replaces your app's own `Access-Control-*` headers, so the policy is in one place. Elsewhere your app's headers are left alone.
+- Preflight requests (`OPTIONS` with `Access-Control-Request-Method`) are answered with 204 and never reach your app. They're answered after access rules and rate limits, but before the [password gate](#password-gate) and visitor checks, which browsers can't pass in a preflight.
+- HostWall's own pages (blocked, too many requests, website unavailable) carry the headers too, so the page on the other site can read the status instead of getting a CORS error.
+- A site that isn't allowed gets no `Access-Control-*` headers, and the browser stops the call.
+
+`cors` is a proxy setting: dashboard sites change it on the site page (**Let other websites call this site**), config-file sites in the file.
+
+## Error pages
+
+HostWall shows its own pages when it answers instead of your app. Replace them with your own HTML to match your site:
+
+| Page | Status | Shown when |
+| --- | --- | --- |
+| `blocked` | 403 | An attack rule, access rule, bot rule or ban stops the request. |
+| `rate_limited` | 429 | The visitor goes over a rate limit. |
+| `unavailable` | 502 | Your app isn't answering, or took longer than `timeout`. |
+| `too_large` | 413 | An upload goes over `max_body`. |
+| `error` | 503 | Inspection failed and the site has `fail: closed`. |
+
+```yaml
+sites:
+  - domain: shop.example.com
+    upstream: localhost:3000
+    error_pages:
+      blocked: pages/blocked.html       # relative to the config file
+      unavailable: pages/maintenance.html
+```
+
+- Each file is a whole HTML page, up to 256 KB. `{{request_id}}` is replaced by the reference visitors can give you (search for it on the Attacks page), and `{{status}}` by the status code.
+- Put styles and images inline (`<style>`, `data:` images) or load them from another host: the page is shown when the request doesn't reach your app.
+- API clients that ask for JSON (`Accept: application/json`) still get HostWall's JSON answer.
+- Files are read at startup and on reload; if one can't be read, the reload fails and the running configuration stays.
+- In the dashboard, **Settings → Error pages** sets pages for all sites or one site, with a preview. The most specific page wins: one set for the site in the dashboard, then the config file's, then one set for all sites, then the built-in page (with your [block page text](/docs/v1/dashboard/)).
+
+## Password gate
+
+`password` puts a user name and password in front of a site, or only some of its paths: a staging site, an admin area, a tool only your team uses. The browser shows its own sign-in box (HTTP basic authentication).
+
+```yaml
+sites:
+  - domain: staging.example.com
+    upstream: localhost:3000
+    password:
+      paths: [/admin]          # leave out to protect the whole site
+      users:
+        - name: alice
+          hash: $2a$12$...      # from: hostwall hash-password
+```
+
+- **paths:** each path covers everything below it, in any case, so `/admin` also covers `/Admin/users` and `/admin;x=1`. Without paths, the whole site asks for a password.
+- **users:** up to 100. The hash is a bcrypt hash: run `hostwall hash-password` and type the password (10 characters or more), or add users in the dashboard, which hashes the password for you. Passwords themselves are never stored.
+- The gate applies to every visitor, including always-allowed addresses, and to every mode but off.
+- After 10 wrong passwords in 15 minutes an address gets "Too many sign-in attempts" (429) until the 15 minutes pass, and the Attacks page records **Password guessing**.
+- A correct sign-in is remembered in memory for 10 minutes, so the slow password check doesn't run on every request.
+- The `Authorization` header is removed before the request reaches your app. If your app uses basic authentication itself, don't put a HostWall password on the same paths.
+- Use HTTPS: with plain HTTP the password crosses the network readable.
+
+The dashboard can change `password` for every site (it's a protection setting).
+
+## Bots
+
+HostWall recognises well-known crawlers by their user agent: search engines (Googlebot, Bingbot, Applebot, Yandex, Baidu, DuckDuckBot and others), AI crawlers and assistants (GPTBot, ChatGPT, ClaudeBot, PerplexityBot, Common Crawl, Bytespider, Amazonbot, Meta and others), SEO crawlers (AhrefsBot, SemrushBot, Majestic, Moz and others), link previews and uptime monitors.
+
+**Verified search engines.** Anyone can put "Googlebot" in a user agent, so HostWall checks the address of crawlers whose operators document how: Google, Bing, Apple, Yandex, Baidu, Petal, Seznam and Amazon. The address's reverse DNS name must be under the operator's domain (such as `googlebot.com`) and that name must point back to the same address. Answers are cached for a day. A verified crawler:
+
+- skips [visitor checks](#visitor-checks), flood protection and under attack mode, so your pages stay in search results;
+- skips the site-wide `rate_limit`, but not limits for paths;
+- is still inspected for attacks like any other request.
+
+**Fake bots.** A request that claims to be one of those crawlers but comes from another address is a fake bot, usually a scraper or scanner hoping to be let through. With `fake_bots: block` (the default) it gets the block page and appears on the Attacks page as **Fake bot**. If DNS can't be reached, HostWall never counts a crawler as fake; it just doesn't verify it.
+
+**AI and SEO crawlers.** `ai_crawlers: block` refuses AI crawlers and assistants, and `seo_tools: block` refuses SEO crawlers. They get the block page and appear as **AI crawler blocked** or **SEO crawler blocked**. This only stops crawlers that say who they are; most do.
+
+In monitor mode these requests are only recorded. Only the first refused request from a bot and address each minute is recorded, so a busy crawler doesn't fill the Attacks page. Always-allowed addresses skip all of this.
 
 ## Modes
 

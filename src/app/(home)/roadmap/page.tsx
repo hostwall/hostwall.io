@@ -139,7 +139,7 @@ export default function RoadmapPage() {
         </ol>
         <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-fd-border bg-fd-card/50 p-6 text-sm text-fd-muted-foreground">
           The detailed roadmap, with progress on every item, is in{' '}
-          <a href={`${site.repo}/blob/main/ROADMAP.md`} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-medium text-fd-primary hover:underline">
+          <a href={`${site.repo}/blob/master/ROADMAP.md`} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-medium text-fd-primary hover:underline">
             ROADMAP.md <ArrowRight className="size-3.5" />
           </a>
           . Want something sooner? Vote or suggest in{' '}
