@@ -76,5 +76,5 @@ On the server:
 sudo hostwall admin reset
 ```
 
-This gives `admin` a new random password (printed, and saved in `initial-admin.txt`), turns two-factor sign-in off and signs everyone out. Sites, exceptions and events are kept. See [`admin reset`](/docs/v1/cli/admin/).
+This gives `admin` a new random password (printed, and saved in `initial-admin.txt`), turns two-factor sign-in off and signs everyone out. Sites, exceptions and events are kept. See [`admin reset`](/docs/v1/cli/admin/#admin-reset).
 

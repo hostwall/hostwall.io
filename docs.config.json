@@ -116,8 +116,8 @@
               "description": "hostwall logs: print and follow security events from the command line." },
             { "title": "backup and restore", "path": "cli/backup", "source": "docs/cli.md", "sections": ["backup", "restore"],
               "description": "hostwall backup and restore: save HostWall to one file and restore it." },
-            { "title": "admin reset", "path": "cli/admin", "source": "docs/cli.md", "sections": ["admin reset"],
-              "description": "hostwall admin reset: give the dashboard admin a new password and turn two-factor sign-in off." },
+            { "title": "admin reset and hash-password", "path": "cli/admin", "source": "docs/cli.md", "sections": ["admin reset", "hash-password"],
+              "description": "hostwall admin reset and hash-password: give the dashboard admin a new password, and hash passwords for a site password gate." },
             { "title": "upgrade and version", "path": "cli/upgrade", "source": "docs/cli.md", "sections": ["upgrade", "version"],
               "description": "hostwall upgrade and version: signed self-upgrades with rollback, and build information." }
           ] },
