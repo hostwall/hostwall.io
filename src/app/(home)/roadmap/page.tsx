@@ -61,7 +61,7 @@ const phases: Phase[] = [
     v: 'v1.2',
     when: 'Later',
     title: 'Intelligence',
-    goal: 'Best-in-class detection, proven in a public benchmark anyone can rerun.',
+    goal: 'Better detection, measured in a public benchmark anyone can rerun.',
     icon: <Brain />,
     items: [
       'Open semantic engine: SQL, JavaScript/HTML, shell and path parsers',

@@ -49,7 +49,7 @@ export default function ComparePage() {
       <PageHero
         icon={<Scale />}
         eyebrow="Compare"
-        title="Lighter, fully open, and free."
+        title="How HostWall compares."
         lead="SafeLine and BunkerWeb are mature projects with more features today. HostWall is new, and built to be the easiest to run and the most open."
       />
       <Section eyebrow="Side by side" title="Self-hosted WAFs compared.">
@@ -79,7 +79,7 @@ export default function ComparePage() {
           Based on each project’s public documentation as of December 2026; details may have changed. Corrections are welcome on GitHub.
         </p>
       </Section>
-      <Section eyebrow="Why HostWall" title="Three things we won’t compromise on." className="border-t border-fd-border bg-fd-card/30">
+      <Section eyebrow="Why HostWall" title="Where HostWall is different." className="border-t border-fd-border bg-fd-card/30">
         <div className="grid gap-6 md:grid-cols-3">
           {reasons.map(([n, t, b]) => (
             <div key={t} className="rounded-2xl border border-fd-border bg-fd-background p-6">

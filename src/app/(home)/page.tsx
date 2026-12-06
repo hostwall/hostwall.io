@@ -179,7 +179,7 @@ function WhatItDoes() {
     <Section
       id="how"
       eyebrow="What is HostWall?"
-      title="A security guard at your website’s front door."
+      title="A firewall in front of your website."
       lead="Every visit goes through HostWall first. Normal visitors pass straight through to your app. Attacks are stopped at the door, and you see them in the dashboard."
       center
     >
@@ -344,7 +344,7 @@ function Highlights() {
     <Section
       id="features"
       eyebrow="Features"
-      title="Everything you need. Nothing to assemble."
+      title="What’s included."
       lead={`${countNow} features ship today, with bot challenges, alerts and more coming next. All of it free.`}
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -374,7 +374,7 @@ function Showcase() {
   const shots = [
     { name: 'attacks', title: 'Every attack, searchable', body: 'Filter by site, type, action or IP, and share a view by link.' },
     { name: 'attack-detail', title: 'Plain-language explanations', body: 'See what matched and where, then allow a false positive safely.' },
-    { name: 'sites', title: 'Sites at a glance', body: 'Mode, certificate, app address and traffic for every site.' },
+    { name: 'sites', title: 'Sites', body: 'Mode, certificate, app address and traffic for every site.' },
   ];
   return (
     <Section eyebrow="Dashboard" title="A dashboard anyone can use." lead="Light and dark themes, keyboard shortcuts, and it works on your phone. Built into HostWall, nothing extra to install.">
@@ -405,7 +405,7 @@ function Audience() {
     [<Store key="4" />, 'Small businesses', 'Keep your shop and customer data safe, with a dashboard you don’t need training for.'],
   ];
   return (
-    <Section eyebrow="Who it’s for" title="Built for people who run their own servers." lead="If you have a website on a server you control, HostWall is for you. No security team required.">
+    <Section eyebrow="Who it’s for" title="For people who run their own servers." lead="If you have a website on a server you control, HostWall is for you.">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {who.map(([icon, title, body]) => (
           <div key={title} className="rounded-2xl border border-fd-border bg-fd-card p-6">

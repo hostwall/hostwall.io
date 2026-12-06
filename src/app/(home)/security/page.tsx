@@ -32,7 +32,7 @@ export default function SecurityPage() {
         title="Security software has to be secure itself."
         lead="HostWall is locked down by default, and we treat reports against it as top priority."
       />
-      <Section eyebrow="Secure by default" title="What HostWall does out of the box.">
+      <Section eyebrow="Secure by default" title="What HostWall does by default.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {defaults.map(([icon, t, b]) => (
             <div key={t} className="rounded-2xl border border-fd-border bg-fd-card p-6">

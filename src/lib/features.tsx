@@ -78,7 +78,7 @@ export const featureGroups: FeatureGroup[] = [
     items: [
       { icon: <Waypoints />, title: 'Reverse proxy for many sites', body: 'Any number of domains on one server, each with its own app and settings.', status: 'now', doc: 'add-a-site' },
       { icon: <Lock />, title: 'Automatic HTTPS', body: 'Free Let’s Encrypt certificates, issued and renewed for you, with HTTP-to-HTTPS redirects.', status: 'now', doc: 'https' },
-      { icon: <Zap />, title: 'HTTP/2 and WebSocket', body: 'Modern protocols work out of the box, including live apps and chat.', status: 'now', doc: 'configuration' },
+      { icon: <Zap />, title: 'HTTP/2 and WebSocket', body: 'Both work by default, including live apps and chat.', status: 'now', doc: 'configuration' },
       { icon: <Split />, title: 'Load balancing', body: 'Give a site several app addresses and share requests between them, in turn or sticky per visitor.', status: 'now', doc: 'configuration' },
       { icon: <SlidersHorizontal />, title: 'Proxy controls', body: 'Host header, request and response headers, app timeout, upload size limit, and apps with self-signed certificates.', status: 'now', doc: 'configuration' },
       { icon: <LockKeyhole />, title: 'Security headers', body: 'Basic or strict presets add HSTS, nosniff, frame and referrer policies.', status: 'now', doc: 'configuration' },
@@ -93,7 +93,7 @@ export const featureGroups: FeatureGroup[] = [
     title: 'Dashboard and visibility',
     lead: 'See what is happening on your sites, and fix false alarms in a click.',
     items: [
-      { icon: <ChartLine />, title: 'Overview', body: 'Requests, attacks, latency and top attackers at a glance, with live charts.', status: 'now', doc: 'dashboard/overview' },
+      { icon: <ChartLine />, title: 'Overview', body: 'Requests, attacks, latency and top attackers, with live charts.', status: 'now', doc: 'dashboard/overview' },
       { icon: <MessageSquareText />, title: '“Why was this blocked?”', body: 'Every attack is explained in plain language: what it is, which rule matched, and where in the request.', status: 'now', doc: 'dashboard/attacks' },
       { icon: <ChartLine />, title: 'Traffic analytics', body: 'Visitors, countries on a world map, live requests per second, status codes, browsers and bots, top paths and referrers.', status: 'now', doc: 'dashboard/analytics' },
       { icon: <MessageSquareText />, title: 'Insights', body: 'Plain-language findings, like one address sending most attacks, with a button to fix each one.', status: 'now', doc: 'dashboard/analytics' },
@@ -127,7 +127,7 @@ export const featureGroups: FeatureGroup[] = [
     id: 'secure',
     icon: <ShieldHalf />,
     title: 'Secure by default',
-    lead: 'A firewall has to be safe itself. HostWall is locked down out of the box.',
+    lead: 'A firewall has to be safe itself, so HostWall is locked down by default.',
     items: [
       { icon: <Lock />, title: 'Dashboard on localhost', body: 'The dashboard isn’t on the internet by default. Reach it through an SSH tunnel.', status: 'now', doc: 'first-sign-in' },
       { icon: <KeyRound />, title: 'Random first password', body: 'A random admin password at first start, which you must change when you first sign in.', status: 'now', doc: 'first-sign-in' },

@@ -125,7 +125,7 @@ export function InstallPicker({ platforms }: { platforms: Platform[] }) {
           )}
         </div>
         <aside className="h-fit space-y-4 rounded-2xl border border-fd-border bg-fd-background p-5">
-          <p className="text-sm font-medium">At a glance</p>
+          <p className="text-sm font-medium">Details</p>
           <dl className="space-y-3 text-sm">
             {p.facts.map(([k, v]) => (
               <div key={k}>

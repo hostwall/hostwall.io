@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function PrivacyPage() {
   return (
     <main className="flex-1">
-      <PageHero icon={<Lock />} eyebrow="Privacy" title="No tracking. No telemetry." lead="Short version: we don’t collect anything about you, on this site or in HostWall." />
+      <PageHero icon={<Lock />} eyebrow="Privacy" title="We don’t track you." lead="Short version: we don’t collect anything about you, on this site or in HostWall." />
       <section className="px-6 py-16">
         <div className="mx-auto max-w-3xl space-y-10 leading-relaxed text-fd-muted-foreground">
           <div>
