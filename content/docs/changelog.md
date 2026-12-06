@@ -30,6 +30,10 @@ All notable changes to hostwall are documented here. The format follows [Keep a 
 - **I'm under attack** switch in the top bar: checks every new visitor of every site for 1, 6 or 24 hours or until turned off.
 - **Rate limits for paths** (`rate_limits`): stricter limits for a login page, an API or any other path, per second, minute or hour, optionally for some methods only. The most specific path wins, and each is counted per IP address on top of the site-wide limit. Edit them on the site page too.
 
+### Fixed
+
+- **Dashboard polish:** counts in Overview insights read "1 request", not "1 requests"; tabs on a site's page and in Settings wrap on phones instead of hiding off screen; when the HTTPS listener is off, the site list, a site's page and Settings → Certificates say so instead of showing HTTPS as on or waiting for certificates; requests refused by an access rule show "—" instead of a score of 0 or a time of 0 µs; the status pill in the top bar is shortened on phones; the error page HTML box has a label for screen readers.
+
 ## [0.2.0] - 2026-12-05
 
 The first public release.
