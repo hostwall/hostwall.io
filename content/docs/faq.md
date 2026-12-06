@@ -128,11 +128,13 @@ It prints a new random password for `admin` (also written to `/var/lib/hostwall/
 
 **No. There is no telemetry, analytics or usage reporting.**
 
-HostWall only makes outbound connections that you cause:
+HostWall only makes these outbound connections:
 
 - to your upstream apps (and the upstream check in the site form);
 - to Let's Encrypt (or your `tls.ca`) to get and renew certificates;
-- to GitHub, only when you run `hostwall upgrade`.
+- to `download.db-ip.com` for the free country database (`server.geoip: auto`), and for the network database once you add a network rule (`server.asn: auto`);
+- to GitHub's public release list, at most twice a day and only while you use the dashboard, to show **New vX.Y.Z** in the sidebar when an update is out. It's a plain request for the latest release: no version, ID or usage data is sent. Turn it off with `server.update_check: false`;
+- to GitHub, when you run `hostwall upgrade`.
 
 The install script downloads from GitHub. The dashboard loads no external fonts, scripts or trackers.
 

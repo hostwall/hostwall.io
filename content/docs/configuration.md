@@ -70,6 +70,7 @@ server:
   event_retention_days: 30
   geoip: auto
   asn: auto
+  update_check: true
 ```
 
 | Key | Type | Default | Notes |
@@ -87,6 +88,7 @@ server:
 | `request_log_days` | integer | `3` | How long the request log is kept, `1` to `90` days. |
 | `geoip` | `auto`, `off` or path | `auto` | Where countries come from. See [Geolocation](#geolocation). Restart to apply. |
 | `asn` | `auto`, `off` or path | `auto` | Where network numbers come from, for network access rules. See [Networks (ASN)](#networks-asn). Restart to apply. |
+| `update_check` | bool | `true` | Let the dashboard look up the latest release on GitHub, at most twice a day while you use it, to show **New vX.Y.Z** in the sidebar. Sends no version, ID or usage data. `false` turns it off; the sidebar still shows your version and a **Latest** link. Restart to apply. |
 
 ### Dashboard access
 
