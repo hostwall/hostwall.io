@@ -58,7 +58,7 @@ ModSecurity with nginx and the OWASP CRS is the classic do-it-yourself WAF. Host
 
 If you already run nginx and know ModSecurity well, it remains a solid choice. Note that ModSecurity is now maintained by OWASP after Trustwave ended its support.
 
-A detailed table is in [comparison.md](https://github.com/hostwall/hostwall/blob/main/docs/comparison.md). Figures for other products come from their public docs and may be out of date. Corrections are welcome.
+A detailed table is in [comparison.md](https://github.com/hostwall/hostwall/blob/master/docs/comparison.md). Figures for other products come from their public docs and may be out of date. Corrections are welcome.
 
 ## Is HostWall production ready?
 
@@ -122,7 +122,7 @@ On the server, reset the admin account:
 sudo hostwall admin reset
 ```
 
-It prints a new random password for `admin` (also written to `/var/lib/hostwall/initial-admin.txt`), turns two-factor sign-in off and signs everyone out. Sign in with the new password, choose your own, and turn 2FA back on in **Settings**. Sites, exceptions and events are kept. There is no password reset by email; access to the server is what proves you're the admin.
+It prints a new random password for `admin` (also written to `/var/lib/hostwall/initial-admin.txt`), turns two-factor sign-in off and signs everyone out. Sign in with the new password, choose your own, and turn 2FA back on in **Settings → Account**. Sites, exceptions and events are kept. There is no password reset by email; access to the server is what proves you're the admin.
 
 ## Does HostWall phone home?
 
@@ -138,7 +138,7 @@ The install script downloads from GitHub. The dashboard loads no external fonts,
 
 ## What's coming next?
 
-From the [roadmap](https://github.com/hostwall/hostwall/blob/main/ROADMAP.md):
+From the [roadmap](https://github.com/hostwall/hostwall/blob/master/ROADMAP.md):
 
 - **v0.2 (Protection):** rate limits and HTTP flood protection, proof-of-work bot challenges, verified good bots and AI-crawler controls, IP, country and ASN rules, password gates, load balancing with health checks, wildcard certificates, users and roles, app rule packs (WordPress, Magento, Laravel, Next.js), and packages for apt, Homebrew, winget and more.
 - **v0.3 (Intelligence):** an open semantic detection engine, a public benchmark, CVE virtual patches, alerts (Slack, Discord, email, webhooks), SSO, S3 backups.

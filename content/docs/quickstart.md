@@ -97,7 +97,7 @@ The dashboard uses a self-signed certificate, so your browser shows a warning th
    - **Protection mode:** keep **Monitor first**.
 
    Click **Protect site**.
-4. **Turn on two-factor sign-in** (optional, strongly recommended): go to **Settings**, click **Turn on two-factor sign-in**, scan the QR code with an authenticator app (1Password, Bitwarden, Google Authenticator, Authy and so on) and enter the 6-digit code. From then on, signing in asks for a code too.
+4. **Turn on two-factor sign-in** (optional, strongly recommended): go to **Settings → Account**, click **Turn on two-factor sign-in**, scan the QR code with an authenticator app (1Password, Bitwarden, Google Authenticator, Authy and so on) and enter the 6-digit code. From then on, signing in asks for a code too.
 
 More detail: [First sign-in](/docs/v1/first-sign-in/) and [Add a site](/docs/v1/add-a-site/).
 

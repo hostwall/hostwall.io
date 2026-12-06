@@ -83,7 +83,7 @@ On Linux, only root (or a program with the `CAP_NET_BIND_SERVICE` capability) ca
   ```
 
   The capability is lost when the binary is replaced (for example by an upgrade).
-- **For local testing:** use high ports in the config, as in [examples/local/hostwall.yaml](https://github.com/hostwall/hostwall/blob/main/examples/local/hostwall.yaml).
+- **For local testing:** use high ports in the config, as in [examples/local/hostwall.yaml](https://github.com/hostwall/hostwall/blob/master/examples/local/hostwall.yaml).
 - **Docker with `--network host`** as non-root can't bind low ports. Use normal port publishing (`-p 80:80 -p 443:443`).
 
 ## Certificate not issued
@@ -175,7 +175,7 @@ If the site keeps redirecting to `https://` in a loop, the site still has `tls: 
 sudo hostwall admin reset
 ```
 
-It prints a new random password for `admin`, turns two-factor sign-in off and signs everyone out. Sign in, choose a new password, and turn 2FA back on in **Settings**. Sites, exceptions and events are kept.
+It prints a new random password for `admin`, turns two-factor sign-in off and signs everyone out. Sign in, choose a new password, and turn 2FA back on in **Settings → Account**. Sites, exceptions and events are kept.
 
 **"Your session has ended."** Sessions last 7 days. Changing your password signs out your other sessions.
 

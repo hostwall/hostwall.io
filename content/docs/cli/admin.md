@@ -23,5 +23,5 @@ This resets the admin password, turns 2FA off and signs everyone out. Type 'rese
 You'll choose a new password when you sign in.
 ```
 
-The new password is also written to `/var/lib/hostwall/initial-admin.txt`. Sign in with it, choose your own password, and turn 2FA back on in **Settings**.
+The new password is also written to `/var/lib/hostwall/initial-admin.txt`. Sign in with it, choose your own password, and turn 2FA back on in **Settings → Account**.
 

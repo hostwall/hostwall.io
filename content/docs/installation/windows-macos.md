@@ -5,7 +5,7 @@ source: "docs/install.md"
 ---
 ## Windows
 
-Windows builds are available, but there is **no Windows service yet** (it is on the [roadmap](https://github.com/hostwall/hostwall/blob/main/ROADMAP.md)). HostWall runs in a terminal window.
+Windows builds are available, but there is **no Windows service yet** (it is on the [roadmap](https://github.com/hostwall/hostwall/blob/master/ROADMAP.md)). HostWall runs in a terminal window.
 
 1. Download `hostwall_<version>_windows_amd64.zip` (or `arm64`) from the [releases page](https://github.com/hostwall/hostwall/releases) and unzip it, for example to `C:\hostwall`.
 2. Open PowerShell and run:

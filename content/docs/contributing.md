@@ -5,13 +5,13 @@ source: "CONTRIBUTING.md"
 ---
 Thanks for helping! Every contribution counts: code, docs, rules, test data, translations, answering questions, reporting bugs.
 
-Please follow the [Code of Conduct](https://github.com/hostwall/hostwall/blob/main/CODE_OF_CONDUCT.md).
+Please follow the [Code of Conduct](https://github.com/hostwall/hostwall/blob/master/CODE_OF_CONDUCT.md).
 
 ## Before you start
 
 - **Small fix (typo, docs, a bug with a clear cause)?** Open a pull request directly.
-- **New feature or a change to defaults?** Open an issue or a discussion first, so we agree on the design before you spend time on it. Check the [roadmap](https://github.com/hostwall/hostwall/blob/main/ROADMAP.md): it may already be planned for a phase.
-- **Security problem?** Don't open an issue. See [SECURITY.md](https://github.com/hostwall/hostwall/blob/main/SECURITY.md).
+- **New feature or a change to defaults?** Open an issue or a discussion first, so we agree on the design before you spend time on it. Check the [roadmap](https://github.com/hostwall/hostwall/blob/master/ROADMAP.md): it may already be planned for a phase.
+- **Security problem?** Don't open an issue. See [SECURITY.md](https://github.com/hostwall/hostwall/blob/master/SECURITY.md).
 
 ## Good first contributions
 
@@ -81,5 +81,5 @@ Maintainers aim to review every pull request within **48 hours**.
 
 ## License
 
-By contributing, you agree that your contributions are licensed under the [Apache-2.0 license](https://github.com/hostwall/hostwall/blob/main/LICENSE).
+By contributing, you agree that your contributions are licensed under the [Apache-2.0 license](https://github.com/hostwall/hostwall/blob/master/LICENSE).
 

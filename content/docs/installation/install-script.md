@@ -7,7 +7,7 @@ source: "docs/install.md"
 curl -fsSL https://www.hostwall.io/install | sh
 ```
 
-Run it as a normal user with `sudo`, or as root. You can read the script first: it is [`scripts/install.sh`](https://github.com/hostwall/hostwall/blob/main/scripts/install.sh) in this repository.
+Run it as a normal user with `sudo`, or as root. You can read the script first: it is [`scripts/install.sh`](https://github.com/hostwall/hostwall/blob/master/scripts/install.sh) in this repository.
 
 ## What it does
 

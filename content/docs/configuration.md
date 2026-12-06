@@ -104,7 +104,7 @@ server:
   dashboard: "0.0.0.0:9443"
 ```
 
-If you do this, limit who can connect with your firewall (for example `sudo ufw allow from 203.0.113.7 to any port 9443`). Turn on two-factor sign-in first (**Settings**). Sign-in is limited to 5 failed attempts per 15 minutes, but the fewer people who can reach it, the better. The certificate is self-signed, so browsers show a warning.
+If you do this, limit who can connect with your firewall (for example `sudo ufw allow from 203.0.113.7 to any port 9443`). Turn on two-factor sign-in first (**Settings → Account**). Sign-in is limited to 5 failed attempts per 15 minutes, but the fewer people who can reach it, the better. The certificate is self-signed, so browsers show a warning.
 
 In Docker, the image already makes the dashboard listen on `0.0.0.0:9443` inside the container (through `HOSTWALL_DASHBOARD`). Publish it as `-p 127.0.0.1:9443:9443` and use a tunnel. See [Install: Docker](/docs/v1/installation/docker/).
 
@@ -116,7 +116,7 @@ With `request_log: true` (the default), HostWall records one line per request: t
 
 Entries are written in batches in the background, so logging never slows down traffic: if the disk can't keep up, entries are dropped and a warning is logged. Entries older than `request_log_days` are deleted every hour, and at most 1,000,000 entries are kept, so a busy site can't fill the disk. As a rough guide, each entry takes 200 to 400 bytes.
 
-Turn the log off for one site with its `log_requests` option, or for every site with `request_log: false`. Attacks are always recorded on the **Attacks** page either way. The **Settings** page can change both global values; a value set there takes precedence over the file until you click **Use config file**.
+Turn the log off for one site with its `log_requests` option, or for every site with `request_log: false`. Attacks are always recorded on the **Attacks** page either way. The **Settings → General** tab can change both global values; a value set there takes precedence over the file until you click **Use config file**.
 
 ### Geolocation
 
@@ -236,7 +236,7 @@ challenge:
 | `valid_for` | duration, `5m` to `168h` | `1h` | How long a visitor who passed isn't asked again, written like `30m`, `1h` or `24h`. |
 | `site_key`, `secret_key` | text | | For `turnstile` and `hcaptcha`. Keep the secret key out of version control, or set it in the dashboard instead. |
 
-**Settings → Visitor check** in the dashboard can change all of these. A value saved there takes precedence over the file, and **Use config file** goes back to it.
+**Settings → Visitor checks & bans** in the dashboard can change all of these. A value saved there takes precedence over the file, and **Use config file** goes back to it.
 
 ---
 
@@ -267,7 +267,7 @@ Without a `bans` section the defaults apply. With one, a limit you leave out is 
 - A ban applies within a second, without reloading anything else. It appears on the Access rules page as **Banned**, with the reason in the note, and on the Activity page as **Banned an address**. Deleting the rule ends the ban early, and the address is counted afresh.
 - Requests from a banned address appear on the Attacks page as **IP on block list**.
 
-**Settings → Automatic bans** in the dashboard can change all of these. A value saved there takes precedence over the file, and **Use config file** goes back to it.
+**Settings → Visitor checks & bans** in the dashboard can change all of these. A value saved there takes precedence over the file, and **Use config file** goes back to it.
 
 ---
 
@@ -551,7 +551,7 @@ sites:
 - Put styles and images inline (`<style>`, `data:` images) or load them from another host: the page is shown when the request doesn't reach your app.
 - API clients that ask for JSON (`Accept: application/json`) still get HostWall's JSON answer.
 - Files are read at startup and on reload; if one can't be read, the reload fails and the running configuration stays.
-- In the dashboard, **Settings → Error pages** sets pages for all sites or one site, with a preview. The most specific page wins: one set for the site in the dashboard, then the config file's, then one set for all sites, then the built-in page (with your [block page text](/docs/v1/dashboard/)).
+- In the dashboard, **Settings → Block & error pages** sets pages for all sites or one site, with a preview. The most specific page wins: one set for the site in the dashboard, then the config file's, then one set for all sites, then the built-in page (with your [block page text](/docs/v1/dashboard/)).
 
 ## Password gate
 
@@ -734,5 +734,5 @@ sites:
     mode: "off"         # proxy only, no inspection
 ```
 
-The repository also has a commented [example file](https://github.com/hostwall/hostwall/blob/main/examples/hostwall.yaml) and a [local test setup](https://github.com/hostwall/hostwall/blob/main/examples/local/hostwall.yaml).
+The repository also has a commented [example file](https://github.com/hostwall/hostwall/blob/master/examples/hostwall.yaml) and a [local test setup](https://github.com/hostwall/hostwall/blob/master/examples/local/hostwall.yaml).
 

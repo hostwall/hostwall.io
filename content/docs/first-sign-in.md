@@ -58,11 +58,11 @@ Next, HostWall offers to protect your first site. See [Add a site](/docs/v1/add-
 
 Two-factor sign-in is optional but strongly recommended: the dashboard controls your firewall.
 
-1. Open **Settings** and click **Turn on two-factor sign-in**.
+1. Open **Settings → Account** (or **Password and two-factor** in the account menu, top right) and click **Turn on two-factor sign-in**.
 2. Scan the QR code with an authenticator app (1Password, Bitwarden, Google Authenticator, Authy and so on), or type the setup key.
 3. Enter the 6-digit code the app shows and click **Verify and turn on**.
 
-From then on, signing in asks for your password and a code from the app. You can turn it off again in **Settings** with your password and a current code.
+From then on, signing in asks for your password and a code from the app. You can turn it off again in **Settings → Account** with your password and a current code.
 
 ## Sign-in limits
 

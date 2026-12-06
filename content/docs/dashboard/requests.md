@@ -9,5 +9,5 @@ The Requests page shows every request your sites received, newest first: time, s
 - **Filters:** site, status class (2xx to 5xx), result and method, and a search box that matches the path, user agent, request ID or an exact IP. Filters are kept in the URL, so you can bookmark or share a view.
 - **Details:** click a row for the full URL, timings (total and WAF), response size, user agent, referer and request ID, a **cURL** command to replay it, **Block this IP**, **Requests from this IP**, and a link to the attack if the request was flagged.
 
-The attack detail page links to **All requests from this IP**, to see what else a client did. Whether requests are recorded, and for how long, is set under **Settings → Request log** or in the [config file](/docs/v1/configuration/#request-log).
+The attack detail page links to **All requests from this IP**, to see what else a client did. Whether requests are recorded, and for how long, is set under **Settings → General → Request log** or in the [config file](/docs/v1/configuration/#request-log).
 

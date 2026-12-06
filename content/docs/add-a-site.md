@@ -14,12 +14,14 @@ A **site** is one website or API that HostWall protects. It has a domain (plus o
 
 Right after your [first sign-in](/docs/v1/first-sign-in/), HostWall shows **Protect your first site**. Later, use **Sites → Add site**.
 
-1. **Domain:** the address visitors use, such as `shop.example.com`. Add more hostnames under **Aliases**, comma separated.
+1. **Domain:** the address visitors use, such as `shop.example.com`. Add more hostnames under **Other names**, comma separated.
 2. **App address:** where your app listens, such as `localhost:3000` or `http://10.0.0.5:8080`.
-3. **Check the connection.** HostWall looks up the domain and tries to reach your app, and tells you what it finds.
-4. **Choose protection:** keep **Monitor** to start. It logs attacks without blocking anything.
-5. Optional **Advanced settings:** HTTPS, security headers, paranoia level and what happens if inspection fails. The defaults are right for most sites.
-6. Click **Protect site** (or **Add site**).
+3. **Run the connection check.** HostWall looks up the domain, tries to reach your app and tells you what it finds. If it recognises the app (WordPress, Magento and [others](/docs/v1/apps/)), it selects it under **What runs there**.
+4. **Protection mode:** keep **Monitor** to start. It logs attacks without blocking anything.
+5. **HTTPS:** Let's Encrypt (automatic) is right for most sites; choose **Your own certificate** to paste or upload one.
+6. Click **Protect site**.
+
+That's all a new site needs. **More settings** opens the other tabs (rate limits, bots, password, redirects, proxy) if you want to set them now; you can also change them later from the site's page.
 
 Changes apply immediately, without a restart. HostWall requests a certificate in the background; the Sites page shows its status.
 
