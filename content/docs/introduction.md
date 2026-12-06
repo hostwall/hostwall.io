@@ -5,7 +5,7 @@ source: "docs/introduction.md"
 ---
 :::info[Note]
 
-HostWall is in **v0.x**: the first public releases. It works end to end, but it's new. Start every site in monitor mode, and keep an eye on the [changelog](/docs/v1/changelog/). These docs are labeled **v1** so their addresses stay the same as HostWall grows.
+HostWall **v1.0** is its first stable release. Start every site in monitor mode, and keep an eye on the [changelog](/docs/v1/changelog/).
 
 :::
 

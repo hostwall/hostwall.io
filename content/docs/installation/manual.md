@@ -8,7 +8,7 @@ source: "docs/install.md"
 1. Download the archive for your platform, the checksum file and its signature from the [releases page](https://github.com/hostwall/hostwall/releases):
 
    ```sh
-   VERSION=v0.2.0
+   VERSION=v1.0.0
    ARCH=amd64     # or arm64
    BASE="https://github.com/hostwall/hostwall/releases/download/$VERSION"
    curl -fLO "$BASE/hostwall_${VERSION#v}_linux_${ARCH}.tar.gz"
@@ -62,7 +62,7 @@ Without systemd (for example Alpine with OpenRC), run `sudo hostwall run` under 
 
 ## Build from source
 
-Requires **Go 1.26 or newer**. No C compiler is needed.
+Requires **Go 1.27.4 or newer**. No C compiler is needed.
 
 ```sh
 git clone https://github.com/hostwall/hostwall.git

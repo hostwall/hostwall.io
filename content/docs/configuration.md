@@ -189,7 +189,7 @@ A site gets a certificate when **all** of these are true:
 
 Sites that don't meet these conditions are served over plain HTTP, without a redirect. A site with `tls: custom` uses your own certificate instead and isn't limited to public names: see [Using your own certificate](/docs/v1/https/#using-your-own-certificate).
 
-Wildcard certificates and the DNS challenge are planned for v0.2.
+Wildcard certificates and the DNS challenge are planned for a later release.
 
 ---
 
