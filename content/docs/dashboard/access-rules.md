@@ -27,3 +27,23 @@ Every rule also has:
 
 Rules are stored in the database, included in [backups](/docs/v1/backups/), and apply within a couple of seconds.
 
+## Ready-made rules
+
+The top of the Access rules page lists **ready-made rules**: common protections made of the same kinds of rule, each turned on and off with one switch. **Applies to** sets all sites or one site. Click a rule's count (for example *36 user agents*) to see everything it matches. The lists come with HostWall and are updated with new releases; only whether a rule is on, and where, is stored. Your own **Always allow** rules still win over them.
+
+| Ready-made rule | Matches | What happens |
+|---|---|---|
+| **Vulnerability scanners** | User agents of attack and scanning tools that say who they are (sqlmap, Nikto, Nuclei, WPScan, directory brute-forcers) and internet-wide scanners | Block |
+| **Scripts and HTTP libraries** | User agents of command-line tools, HTTP libraries and headless browsers (curl, wget, python-requests, Go, Java, headless Chrome) | Check visitors |
+| **Secret and backup files** | Paths such as `/.git`, `/.env`, `/.aws`, `/.ssh`, `/.htpasswd`, `/backup.sql` and `/backup.zip` | Block |
+| **Admin tools and exploit probes** | Paths bots try on every site, such as `/phpmyadmin`, `/adminer.php`, `/server-status`, `/cgi-bin`, `/vendor/phpunit`, `/actuator` and router exploits | Block |
+| **Cloud and hosting networks** | Networks of large cloud and hosting providers (AWS, Azure, Google Cloud, DigitalOcean, OVH, Hetzner and others) | Check visitors |
+
+Things to know before turning one on:
+
+- **Scripts and HTTP libraries** stops anything that isn't a browser, so don't use it for an API, a site that receives webhooks, or a site your own scripts call. Choose the sites it applies to instead.
+- **Admin tools and exploit probes** blocks `/phpmyadmin`, `/adminer` and `/actuator`. If you run one of them behind HostWall, leave it off or always allow your own address.
+- **Cloud and hosting networks** also checks uptime monitors, payment webhooks and other services that run in those networks; always allow their addresses. Verified search engines aren't affected. It needs the [network database](/docs/v1/configuration/#networks-asn).
+
+Requests a ready-made rule blocks show on the Attacks page like other access rule blocks, and the attack's page names the ready-made rule. Turning one on or off is recorded on the Activity page.
+

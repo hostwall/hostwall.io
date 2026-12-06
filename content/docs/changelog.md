@@ -9,6 +9,7 @@ All notable changes to hostwall are documented here. The format follows [Keep a 
 
 ### Added
 
+- **Ready-made access rules** you turn on with one switch, for all sites or one: **Vulnerability scanners** (block), **Scripts and HTTP libraries** (check visitors), **Secret and backup files** (block), **Admin tools and exploit probes** (block) and **Cloud and hosting networks** (check visitors). Their lists come with HostWall and are updated with new releases. Blocks show on the Attacks page with the rule's name. See [Ready-made rules](/docs/v1/dashboard/access-rules/#ready-made-rules).
 - **The analytics map explains when it's empty:** if every request came from local or private addresses (such as 127.0.0.1 behind a proxy that isn't trusted), or country lookup is off, the map says so instead of showing "0 countries".
 - **A clearer Sites page:** one row per site with its status, HTTPS, traffic and mode, search and filters (blocking, monitoring, off, problems), and a **Needs attention** list with one-click fixes such as **Switch to block**.
 - **Simpler site and settings pages.** Adding a site asks only for what a new site needs (domain, app address, what runs there, protection mode, HTTPS); everything else has safe defaults. A site's page is split into tabs (General, Firewall, Rate limits, Bots, Password, Redirects & CORS, Proxy), and a setting that can't be saved opens its tab. Settings is split into General, Visitor checks & bans, Block & error pages, and Account; the account menu links straight to password and two-factor sign-in.
