@@ -16,16 +16,18 @@
         { "title": "Requirements", "path": "requirements", "source": "docs/requirements.md",
           "description": "Server, network, DNS and app requirements for running HostWall." },
         { "title": "Installation", "path": "installation", "source": "docs/install.md", "preamble": true, "sections": [],
-          "description": "All the ways to install HostWall: the install script, Docker, a manual binary install, building from source, Windows and macOS.",
+          "description": "All the ways to install HostWall: the install script, .deb and .rpm packages, Docker, a manual binary install, building from source, Windows and macOS.",
           "items": [
             { "title": "Install script", "path": "installation/install-script", "source": "docs/install.md", "sections": ["Install script (Linux and macOS)"],
               "description": "Install HostWall on Linux with one command: what the install script does, its environment variables, upgrading and uninstalling." },
+            { "title": ".deb and .rpm packages", "path": "installation/packages", "source": "docs/install.md", "sections": ["Debian, Ubuntu, Fedora and RHEL packages"],
+              "description": "Install HostWall on Debian, Ubuntu, Fedora or RHEL from a .deb or .rpm package: what it sets up, upgrading and removing." },
             { "title": "Docker", "path": "installation/docker", "source": "docs/install.md", "sections": ["Docker"],
               "description": "Run HostWall with Docker or Docker Compose: volumes, ports, the dashboard address, the initial password and the CLI." },
             { "title": "Manual and from source", "path": "installation/manual", "source": "docs/install.md", "sections": ["Manual binary install", "Build from source"],
               "description": "Install the HostWall binary by hand with signature and checksum verification, or build it from source with Go." },
             { "title": "Windows and macOS", "path": "installation/windows-macos", "source": "docs/install.md", "sections": ["Windows", "macOS"],
-              "description": "Run HostWall on Windows and macOS: downloads, default paths and current limitations." }
+              "description": "Run HostWall on Windows as a Windows service, and on macOS: downloads, default paths and firewall rules." }
           ] },
         { "title": "First sign-in", "path": "first-sign-in", "source": "docs/first-sign-in.md",
           "description": "Sign in to the HostWall dashboard for the first time: the initial admin password, the SSH tunnel, choosing a password and turning on two-factor sign-in." },
@@ -120,6 +122,8 @@
               "description": "hostwall backup and restore: save HostWall to one file and restore it." },
             { "title": "admin reset and hash-password", "path": "cli/admin", "source": "docs/cli.md", "sections": ["admin reset", "hash-password"],
               "description": "hostwall admin reset and hash-password: give the dashboard admin a new password, and hash passwords for a site password gate." },
+            { "title": "service (Windows)", "path": "cli/service", "source": "docs/cli.md", "sections": ["service"],
+              "description": "hostwall service: install HostWall as a Windows service that starts with Windows, and start, stop, check or remove it." },
             { "title": "upgrade and version", "path": "cli/upgrade", "source": "docs/cli.md", "sections": ["upgrade", "version"],
               "description": "hostwall upgrade and version: signed self-upgrades with rollback, and build information." }
           ] },

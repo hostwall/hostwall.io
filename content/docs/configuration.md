@@ -89,6 +89,8 @@ server:
 | `geoip` | `auto`, `off` or path | `auto` | Where countries come from. See [Geolocation](#geolocation). Restart to apply. |
 | `asn` | `auto`, `off` or path | `auto` | Where network numbers come from, for network access rules. See [Networks (ASN)](#networks-asn). Restart to apply. |
 | `update_check` | bool | `true` | Let the dashboard look up the latest release on GitHub, at most twice a day while you use it, to show **New vX.Y.Z** in the sidebar. Sends no version, ID or usage data. `false` turns it off; the sidebar still shows your version and a **Latest** link. Restart to apply. |
+| `http3` | bool | `true` | Also serve HTTPS over **HTTP/3** (QUIC) on the UDP side of `https`, and tell browsers about it with an `Alt-Svc` header. Browsers that can't reach UDP fall back to HTTPS over TCP by themselves. Open UDP port 443 in your firewall to use it. Restart to apply. |
+| `http3` | bool | `true` | Also serve HTTPS over **HTTP/3** (QUIC) on the UDP side of `https`, and tell browsers with an `Alt-Svc` header. Browsers that can't reach UDP fall back to HTTPS over TCP by themselves. Open UDP port 443 in your firewall to use it. Restart to apply. |
 
 ### Dashboard access
 
@@ -180,16 +182,41 @@ tls:
 | `email` | string | `""` | Your email for the ACME account. Let's Encrypt may use it for important account notices. Optional but recommended. |
 | `staging` | bool | `false` | Use the Let's Encrypt **staging** server. Its certificates aren't trusted by browsers, but its rate limits are much higher. Use it while testing a new setup, then set it back to `false` and restart. |
 | `ca` | URL | `""` | A custom ACME directory URL, for another ACME CA (for example a private [step-ca](https://smallstep.com/docs/step-ca/)). Overrides `staging`. |
+| `dns.provider` | string | none | Use the **DNS challenge** with this DNS provider instead of the HTTP challenge. Supported: `cloudflare`. See [Wildcard certificates](#wildcard-certificates-and-the-dns-challenge). |
+| `dns.api_token` | string | `""` | The provider's API token. Leave it empty to read it from the `HOSTWALL_DNS_API_TOKEN` environment variable instead. |
 
 A site gets a certificate when **all** of these are true:
 
 - `server.https` isn't `"off"`;
 - the site's `tls` is `auto` (the default);
-- the hostname is a public name: it contains a dot, isn't an IP address or wildcard, and doesn't end in `.localhost`, `.local`, `.test`, `.internal`, `.lan`, `.home.arpa`, `.example`, `.invalid`, `.intranet` or `.corp`.
+- the hostname is a public name: it contains a dot, isn't an IP address (or a wildcard, unless the DNS challenge is set up), and doesn't end in `.localhost`, `.local`, `.test`, `.internal`, `.lan`, `.home.arpa`, `.example`, `.invalid`, `.intranet` or `.corp`.
 
 Sites that don't meet these conditions are served over plain HTTP, without a redirect. A site with `tls: custom` uses your own certificate instead and isn't limited to public names: see [Using your own certificate](/docs/v1/https/#using-your-own-certificate).
 
-Wildcard certificates and the DNS challenge are planned for a later release.
+### Wildcard certificates and the DNS challenge
+
+With `tls.dns` set, HostWall proves it controls your domains by creating a temporary DNS record through your DNS provider's API, instead of answering on port 80. That is the only way to get a **wildcard certificate** (`*.example.com`), and it also works when port 80 is closed or HostWall runs behind another proxy.
+
+```yaml
+tls:
+  email: admin@example.com
+  dns:
+    provider: cloudflare
+    api_token: ""   # or set HOSTWALL_DNS_API_TOKEN
+
+sites:
+  - domain: example.com
+    aliases: ["*.example.com"]
+    upstream: localhost:3000
+```
+
+- **Cloudflare:** create an API token under *My Profile → API Tokens* with the **Zone → DNS → Edit** permission for your zone (the *Edit zone DNS* template).
+- With the DNS challenge set up, **every** automatic certificate uses it, not only wildcards.
+- `*.example.com` covers `shop.example.com` but not `example.com` itself or `a.b.example.com`, so list `example.com` too, as above.
+- Changing `tls.dns` needs a restart; `hostwall reload` doesn't apply it.
+- Keep the token out of the config file if you share or back it up: set `HOSTWALL_DNS_API_TOKEN` in the service's environment instead (for systemd, `sudo systemctl edit hostwall` and add `Environment=HOSTWALL_DNS_API_TOKEN=...`).
+
+More DNS providers can be added; ask in [Discussions](https://github.com/hostwall/hostwall/discussions) for yours.
 
 ---
 
@@ -212,7 +239,7 @@ defaults:
 | `paranoia` | `1` to `4` | `1` | See [Paranoia levels](#paranoia-levels). |
 | `fail` | `open`, `closed` | `open` | See [Fail open or closed](#fail-open-or-closed). |
 | `headers` | `basic`, `strict`, `off` | `basic` | See [Security header presets](#security-header-presets). |
-| `compress` | bool | `true` | gzip-compress responses. See [Compression](#compression). |
+| `compress` | bool | `true` | Compress responses with Brotli or gzip. See [Compression](#compression). |
 
 Write these values in lowercase: `open`, not `Open`.
 
@@ -345,7 +372,7 @@ Notes:
 
 - A site's `domain` can be an IP address. It is then served over plain HTTP.
 - Requests for a hostname that no site uses get a `404` "Site not found" page. That includes requests to the server's bare IP address.
-- Wildcard hostnames such as `*.example.com` pass validation but **don't match any requests yet**. List each hostname in `aliases` instead.
+- A wildcard hostname such as `*.example.com` matches one level of subdomain (`shop.example.com`, not `example.com` or `a.b.example.com`). A hostname listed exactly wins over a wildcard. Wildcards get an automatic certificate only with the [DNS challenge](#wildcard-certificates-and-the-dns-challenge).
 - An `https://` upstream must have a certificate that is valid for its hostname, unless `tls_skip_verify` is on.
 - WebSockets and HTTP/2 work without any setting.
 - For sites from the config file, the dashboard can change `rate_limit`, `rate_limits`, `challenge`, `flood_threshold`, `bots` and `password` (they're protection settings) but not the reverse proxy settings, which stay in the file like `upstream`.
@@ -366,9 +393,9 @@ Configure your app to trust these headers from HostWall's address (often `127.0.
 
 ### Compression
 
-With `compress: true` (the default), HostWall gzip-compresses responses when:
+With `compress: true` (the default), HostWall compresses responses with Brotli (or gzip, for clients without Brotli) when:
 
-- the client sends `Accept-Encoding: gzip`;
+- the client sends `Accept-Encoding` with `br` or `gzip` (every current browser sends both; Brotli is used when both are accepted);
 - your app didn't compress the response already;
 - the content is text-like (`text/*`, JSON, JavaScript, XML, SVG, WebAssembly and some fonts);
 - the body is at least 1 KB;

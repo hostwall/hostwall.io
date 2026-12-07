@@ -28,7 +28,7 @@ If you use a config file, consider mounting its **directory** (`./config:/etc/ho
 docker run -d --name hostwall \
   --restart unless-stopped --stop-timeout 30 \
   --log-opt max-size=10m --log-opt max-file=3 \
-  -p 80:80 -p 443:443 \
+  -p 80:80 -p 443:443 -p 443:443/udp \
   -p 127.0.0.1:9443:9443 \
   -v hostwall-data:/var/lib/hostwall \
   ghcr.io/hostwall/hostwall:latest
@@ -55,6 +55,7 @@ services:
     ports:
       - "80:80"
       - "443:443"
+      - "443:443/udp"           # HTTP/3
       - "127.0.0.1:9443:9443"   # dashboard: reach it through an SSH tunnel
     volumes:
       - hostwall-data:/var/lib/hostwall

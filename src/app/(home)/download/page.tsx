@@ -54,7 +54,7 @@ const platforms: Platform[] = [
       ['Config', '/etc/hostwall/hostwall.yaml'],
       ['Data', '/var/lib/hostwall'],
     ],
-    note: 'Re-running the script upgrades HostWall. To remove it: curl -fsSL https://www.hostwall.io/install | sh -s -- uninstall (add --purge to delete the config and data too).',
+    note: 'Re-running the script upgrades HostWall. To remove it: curl -fsSL https://www.hostwall.io/install | sh -s -- uninstall (add --purge to delete the config and data too). Prefer your package manager? From v1.1, each release also has .deb and .rpm packages: sudo apt install ./hostwall_<version>_linux_amd64.deb',
     docs: d('installation/install-script'),
   },
   {
@@ -68,7 +68,7 @@ const platforms: Platform[] = [
         code: `docker run -d --name hostwall \\
   --restart unless-stopped --stop-timeout 30 \\
   --log-opt max-size=10m --log-opt max-file=3 \\
-  -p 80:80 -p 443:443 \\
+  -p 80:80 -p 443:443 -p 443:443/udp \\
   -p 127.0.0.1:9443:9443 \\
   -v hostwall-data:/var/lib/hostwall \\
   ghcr.io/hostwall/hostwall:latest`,
@@ -108,18 +108,19 @@ const platforms: Platform[] = [
     id: 'windows',
     label: 'Windows',
     icon: 'windows',
-    summary: 'Download the zip, unzip it and run HostWall from PowerShell.',
+    summary: 'Download the zip and install HostWall as a Windows service that starts with Windows, or run it in a PowerShell window to try it.',
     steps: [
       { title: 'Download and unzip', body: 'Get hostwall_<version>_windows_amd64.zip (or arm64) from the releases page, and unzip it to C:\\hostwall.' },
-      { title: 'Run HostWall', body: 'Open PowerShell. If Windows Defender Firewall asks, allow HostWall on the networks where visitors reach it.', code: 'cd C:\\hostwall\n.\\hostwall.exe run', lang: 'powershell' },
-      { title: 'Open the dashboard', body: 'Browse to https://127.0.0.1:9443. The first password is in the window and in C:\\ProgramData\\hostwall\\data\\initial-admin.txt.' },
+      { title: 'Install the service', body: 'In PowerShell as Administrator (v1.1 and later). To only try it, run .\\hostwall.exe run instead.', code: 'cd C:\\hostwall\n.\\hostwall.exe service install', lang: 'powershell' },
+      { title: 'Open the firewall', body: 'Let visitors reach ports 80 and 443.', code: 'New-NetFirewallRule -DisplayName "HostWall" -Direction Inbound -Protocol TCP -LocalPort 80,443 -Action Allow', lang: 'powershell' },
+      { title: 'Open the dashboard', body: 'Browse to https://127.0.0.1:9443. The first password is in C:\\ProgramData\\hostwall\\data\\initial-admin.txt.' },
     ],
     facts: [
       ['CPU', 'x86-64, ARM64'],
       ['Config', 'C:\\ProgramData\\hostwall\\hostwall.yaml'],
       ['Data', 'C:\\ProgramData\\hostwall\\data'],
     ],
-    note: 'There is no Windows service yet (it is on the roadmap), so HostWall runs in a terminal window.',
+    note: 'The service restarts by itself if it stops, logs to C:\\ProgramData\\hostwall\\hostwall.log, and is controlled with hostwall service start, stop, status and uninstall.',
     docs: d('installation/windows-macos'),
   },
   {
@@ -210,7 +211,7 @@ export default function DownloadPage() {
           <Req icon={<Cpu />} title="1 vCPU" body="x86-64 or ARM64. 2 vCPU for busy sites." />
           <Req icon={<MemoryStick />} title="512 MB RAM" body="1 GB recommended for many sites." />
           <Req icon={<HardDrive />} title="100 MB disk" body="Plus room for logs. 1 GB recommended." />
-          <Req icon={<Network />} title="Ports 80 and 443" body="Open to the internet. Keep 9443 closed." />
+          <Req icon={<Network />} title="Ports 80 and 443" body="Open to the internet, plus UDP 443 for HTTP/3. Keep 9443 closed." />
         </div>
         <div className="mt-4 flex flex-col items-center gap-4 rounded-2xl border border-fd-border bg-fd-background p-5 text-sm sm:flex-row sm:text-left">
           <IconBox tone="muted">

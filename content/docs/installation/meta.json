@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "install-script",
+    "packages",
     "docker",
     "manual",
     "windows-macos"

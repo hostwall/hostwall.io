@@ -7,6 +7,25 @@ All notable changes to hostwall are documented here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- **Brotli compression:** responses are compressed with Brotli when the browser accepts it (every current browser does), and with gzip otherwise. Brotli makes text responses smaller than gzip at a similar CPU cost. Nothing to configure: `compress: true` covers both.
+- **Threat feeds**, as three new ready-made access rules: **Known attackers** blocks addresses on the Spamhaus DROP list and blocklist.de; **Tor exit nodes** asks Tor visitors to pass a visitor check; **DNS blocklists** checks visitors listed on Spamhaus ZEN or DroneBL, looked up in the background so requests never wait. Lists are downloaded only while a rule using them is on, refreshed every 6 to 12 hours and kept in `<data_dir>/feeds` for restarts without internet.
+- **Users and roles:** add dashboard users in **Settings → Users**, each with a role: **Admin** (everything, including users), **Editor** (change sites, rules and settings) or **Viewer** (look only). New users get a first password shown once and must choose their own. Admins can give a user a new password, which also turns their 2FA off. There is always at least one admin. Existing accounts become admins, and `hostwall admin reset` makes `admin` an admin again.
+- **.deb and .rpm packages** for Debian, Ubuntu, Fedora and RHEL (x86-64 and ARM64) with every release: `sudo apt install ./hostwall_<version>_linux_amd64.deb`. They set up the service, user and folders like the install script. `hostwall upgrade` points package installs to their package manager.
+- **HTTP/3:** HTTPS is also served over HTTP/3 (QUIC) on UDP port 443, and browsers are told with an `Alt-Svc` header; pages load faster on mobile and lossy networks. Every request goes through the same firewall checks. On by default (`server.http3: false` turns it off); open UDP 443 in your firewall, and publish `443:443/udp` in Docker.
+- **Wildcard certificates and the DNS challenge:** with `tls.dns` (Cloudflare for now, token in the file or `HOSTWALL_DNS_API_TOKEN`), certificates are obtained through a DNS record instead of port 80, so `*.example.com` gets an automatic certificate and port 80 can stay closed. Wildcard-matched hostnames are now redirected to HTTPS too.
+- **Windows service:** `hostwall service install` (in an Administrator PowerShell) runs HostWall as a Windows service that starts with Windows and restarts after a crash; `uninstall`, `start`, `stop` and `status` control it. The service logs to `C:\ProgramData\hostwall\hostwall.log`, and `hostwall upgrade` restarts it.
+- **Fuzz tests** for the config loader, size, upstream, header and trusted-proxy parsers, the client IP logic, return addresses, rule paths, challenge tokens and compression. They run with `go test` and for five minutes each in a weekly CI job.
+
+### Changed
+
+- **Forms and JSON bodies are checked about twice as fast.** A rule now skips its regular expression when the text lacks a word the expression needs. A 900-field JSON body took about 590 ms of CPU before and about 290 ms now; a 100-field body 49 ms before, 28 ms now. Detection is unchanged: a test runs attacks and normal values through the rules with and without this shortcut and requires the same result.
+
+### Fixed
+
+- A size such as `max_body: 99999999999GB` overflowed instead of being refused.
+
 ## [1.0.1] - 2026-12-06
 
 ### Added

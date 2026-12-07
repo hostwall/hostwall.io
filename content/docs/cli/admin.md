@@ -5,7 +5,7 @@ source: "docs/cli.md"
 ---
 ## admin reset
 
-Give the dashboard user `admin` a new random password, turn its two-factor sign-in off and sign everyone out. Use it when you forget your password or lose your 2FA device. Sites, exceptions and events are kept.
+Give the dashboard user `admin` a new random password, turn its two-factor sign-in off, make it an admin again (or create it) and sign it out everywhere. Other users are not changed. Use it when you forget your password or lose your 2FA device. Sites, exceptions and events are kept.
 
 | Flag | Meaning |
 | --- | --- |

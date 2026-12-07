@@ -87,11 +87,11 @@ Notes:
 
 Set `tls: "off"` on the site, for example when another proxy or Cloudflare Tunnel in front of HostWall handles HTTPS. To turn HTTPS off for every site, set `server.https: "off"`.
 
-## Not supported yet
+## Wildcard certificates
 
-- Automatic wildcard certificates and the DNS challenge (planned for a later release). A wildcard certificate you bring yourself works today.
+Automatic wildcard certificates (`*.example.com`) need the DNS challenge, with your DNS provider's API token (Cloudflare for now). See [Wildcard certificates and the DNS challenge](/docs/v1/configuration/#wildcard-certificates-and-the-dns-challenge). A wildcard certificate you bring yourself works without it.
 
 ## When a certificate isn't issued
 
-The usual causes are DNS not pointing at the server, port 80 blocked by a firewall, Cloudflare redirecting the challenge, or rate limits. See [Certificate not issued](/docs/v1/troubleshooting/#certificate-not-issued) and [Running behind Cloudflare](/docs/v1/cloudflare/#2-get-the-certificate).
+The usual causes are DNS not pointing at the server, port 80 blocked by a firewall (use the DNS challenge if it must stay closed), Cloudflare redirecting the challenge, or rate limits. See [Certificate not issued](/docs/v1/troubleshooting/#certificate-not-issued) and [Running behind Cloudflare](/docs/v1/cloudflare/#2-get-the-certificate).
 

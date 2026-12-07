@@ -17,7 +17,7 @@ What it does:
 2. Verifies the Ed25519 signature on `checksums.txt` with the release public key built into the binary, then the archive's SHA-256. If either check fails, nothing is changed.
 3. Runs the new binary's `version` as a sanity check.
 4. Replaces the binary, keeping the old one next to it as `hostwall.old`.
-5. If the systemd service is running, restarts it and waits up to 45 seconds for the new version to report a fresh heartbeat. If it doesn't, HostWall **puts the old binary back** and restarts the service again. Otherwise it prints `Restart hostwall to start using the new version.`
+5. If the systemd service is running, restarts it and waits up to 45 seconds for the new version to report a fresh heartbeat. If it doesn't, HostWall **puts the old binary back** and restarts the service again. Otherwise it prints `Restart hostwall to start using the new version.` On Windows, a running HostWall service is stopped and started again (from an Administrator PowerShell).
 
 | Flag | Meaning |
 | --- | --- |

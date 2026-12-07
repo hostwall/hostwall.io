@@ -7,6 +7,7 @@
     "logs",
     "backup",
     "admin",
+    "service",
     "upgrade"
   ]
 }
