@@ -47,7 +47,7 @@ import type { Status } from '@/components/marketing';
 export type Feature = { icon: ReactNode; title: string; body: string; status: Status; doc?: string };
 export type FeatureGroup = { id: string; icon: ReactNode; title: string; lead: string; items: Feature[] };
 
-// The full feature list. "now" ships today (v1.0); "next" is coming next;
+// The full feature list. "now" ships today (v1.1); "next" is coming next;
 // "later" is on the roadmap (v1.2 to v2.0). Keep in step with ROADMAP.md.
 export const featureGroups: FeatureGroup[] = [
   {
@@ -63,9 +63,10 @@ export const featureGroups: FeatureGroup[] = [
       { icon: <ScanSearch />, title: 'Request body inspection', body: 'Forms, JSON, XML and file uploads are inspected up to a limit you set.', status: 'now', doc: 'configuration' },
       { icon: <Route />, title: 'Paths to skip', body: 'Let health checks and trusted webhooks through without inspection, safely matched on the normalised path.', status: 'now', doc: 'configuration' },
       { icon: <Timer />, title: 'Rate limiting', body: 'Limit requests per IP address on each site to slow down brute force and floods. Per-path limits are next.', status: 'now', doc: 'configuration' },
-      { icon: <Bot />, title: 'Bot challenges', body: 'A proof-of-work check page for suspicious clients, with no CAPTCHA and no third-party service.', status: 'next' },
-      { icon: <BadgeCheck />, title: 'Verified bots and AI crawlers', body: 'Recognise real search engines, and choose which AI crawlers may read your site.', status: 'next' },
+      { icon: <Bot />, title: 'Bot challenges', body: 'A proof-of-work check page for suspicious clients, with no CAPTCHA and no third-party service.', status: 'now', doc: 'configuration' },
+      { icon: <BadgeCheck />, title: 'Verified bots and AI crawlers', body: 'Recognise real search engines, and choose which AI crawlers may read your site.', status: 'now', doc: 'configuration' },
       { icon: <MapPin />, title: 'IP and country rules', body: 'Block IP addresses, ranges and whole countries, or always allow trusted addresses, per site or everywhere, with an expiry.', status: 'now', doc: 'dashboard/access-rules' },
+      { icon: <ShieldCheck />, title: 'Threat feeds', body: 'Block known attackers from Spamhaus DROP and blocklist.de, check Tor visitors, and use DNS blocklists, each with one switch. Lists stay up to date by themselves.', status: 'now', doc: 'dashboard/access-rules' },
       { icon: <Bug />, title: 'Virtual patches for CVEs', body: 'Rules for newly published vulnerabilities in popular apps, before you can update them.', status: 'later' },
       { icon: <Fingerprint />, title: 'Open semantic engine', body: 'A detection engine that understands SQL and HTML instead of matching patterns, with a public benchmark.', status: 'later' },
     ],
@@ -78,13 +79,14 @@ export const featureGroups: FeatureGroup[] = [
     items: [
       { icon: <Waypoints />, title: 'Reverse proxy for many sites', body: 'Any number of domains on one server, each with its own app and settings.', status: 'now', doc: 'add-a-site' },
       { icon: <Lock />, title: 'Automatic HTTPS', body: 'Free Let’s Encrypt certificates, issued and renewed for you, with HTTP-to-HTTPS redirects.', status: 'now', doc: 'https' },
-      { icon: <Zap />, title: 'HTTP/2 and WebSocket', body: 'Both work by default, including live apps and chat.', status: 'now', doc: 'configuration' },
+      { icon: <Lock />, title: 'Wildcard certificates', body: 'Certificates for *.example.com through the DNS challenge (Cloudflare), which also works with port 80 closed.', status: 'now', doc: 'https' },
+      { icon: <Zap />, title: 'HTTP/3, HTTP/2 and WebSocket', body: 'All work by default, including live apps and chat. HTTP/3 makes pages faster on phones and busy networks.', status: 'now', doc: 'configuration' },
       { icon: <Split />, title: 'Load balancing', body: 'Give a site several app addresses and share requests between them, in turn or sticky per visitor.', status: 'now', doc: 'configuration' },
       { icon: <SlidersHorizontal />, title: 'Proxy controls', body: 'Host header, request and response headers, app timeout, upload size limit, and apps with self-signed certificates.', status: 'now', doc: 'configuration' },
       { icon: <LockKeyhole />, title: 'Security headers', body: 'Basic or strict presets add HSTS, nosniff, frame and referrer policies.', status: 'now', doc: 'configuration' },
-      { icon: <Gauge />, title: 'Compression', body: 'gzip for HTML, JSON, CSS and JavaScript, for visitors that support it.', status: 'now', doc: 'configuration' },
+      { icon: <Gauge />, title: 'Compression', body: 'Brotli or gzip for HTML, JSON, CSS and JavaScript, for visitors that support it.', status: 'now', doc: 'configuration' },
       { icon: <Cloud />, title: 'Real client IPs behind CDNs', body: 'Works behind Cloudflare and load balancers, trusting forwarding headers only from proxies you list.', status: 'now', doc: 'cloudflare' },
-      { icon: <Activity />, title: 'Upstream health checks', body: 'Stop sending traffic to an app address that is down.', status: 'next' },
+      { icon: <Activity />, title: 'Upstream health checks', body: 'Stop sending traffic to an app address that is down.', status: 'now', doc: 'configuration' },
     ],
   },
   {
@@ -115,6 +117,7 @@ export const featureGroups: FeatureGroup[] = [
       { icon: <Database />, title: 'Built-in database', body: 'Events, settings and statistics in embedded SQLite. Nothing else to run.', status: 'now', doc: 'ports-and-files' },
       { icon: <Terminal />, title: 'One-line install', body: 'The install script sets up the binary and a systemd service, and prints your first password.', status: 'now', doc: 'installation/install-script' },
       { icon: <Container />, title: 'Docker image', body: 'Multi-arch image for amd64 and arm64, with Docker Compose examples.', status: 'now', doc: 'installation/docker' },
+      { icon: <PackageCheck />, title: 'Packages and Windows service', body: '.deb and .rpm packages for Debian, Ubuntu, Fedora and RHEL, and a Windows service that starts with Windows.', status: 'now', doc: 'installation/packages' },
       { icon: <FileCode2 />, title: 'Config as code', body: 'Sites in YAML, the dashboard or the CLI. Live reload, and a bad config never replaces a working one.', status: 'now', doc: 'configuration' },
       { icon: <Code2 />, title: 'Full CLI', body: 'Add sites, switch modes, follow logs, check status, back up and restore from the terminal.', status: 'now', doc: 'cli' },
       { icon: <PackageCheck />, title: 'Signed upgrades', body: '`hostwall upgrade` checks the release signature and rolls back if the new version fails.', status: 'now', doc: 'upgrading' },
@@ -132,9 +135,10 @@ export const featureGroups: FeatureGroup[] = [
       { icon: <Lock />, title: 'Dashboard on localhost', body: 'The dashboard isn’t on the internet by default. Reach it through an SSH tunnel.', status: 'now', doc: 'first-sign-in' },
       { icon: <KeyRound />, title: 'Random first password', body: 'A random admin password at first start, which you must change when you first sign in.', status: 'now', doc: 'first-sign-in' },
       { icon: <Fingerprint />, title: 'Two-factor sign-in', body: 'Authenticator-app codes for every sign-in, with sign-in rate limits.', status: 'now', doc: 'dashboard/settings' },
+      { icon: <UserCheck />, title: 'Users and roles', body: 'Accounts for your team as admin, editor or viewer, each with their own password and two-factor sign-in.', status: 'now', doc: 'dashboard/settings' },
       { icon: <ShieldHalf />, title: 'Secrets redacted', body: 'Passwords, tokens and session cookies are removed before anything is stored.', status: 'now', doc: 'faq' },
       { icon: <EyeOff />, title: 'No telemetry', body: 'HostWall never phones home. No accounts, no license keys.', status: 'now', doc: 'faq' },
-      { icon: <UserCheck />, title: 'Single sign-on', body: 'Sign in to the dashboard with OIDC providers, and invite more users.', status: 'later' },
+      { icon: <UserCheck />, title: 'Single sign-on', body: 'Sign in to the dashboard with OIDC providers.', status: 'later' },
     ],
   },
 ];

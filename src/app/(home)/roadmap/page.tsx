@@ -8,7 +8,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = pageMeta({
   title: "Roadmap",
   imageTitle: "HostWall Roadmap: What’s Coming Next",
-  description: "What is planned for HostWall after v1.0: the rest of the protection features in v1.1, a new detection engine and alerts in v1.2, and clustering in v2.0. All free.",
+  description: "What is planned for HostWall after v1.1: package repositories, a new detection engine and alerts in v1.2, and clustering in v2.0. All free.",
   path: '/roadmap/',
   eyebrow: "Roadmap",
 });
@@ -39,7 +39,7 @@ const phases: Phase[] = [
     v: 'v1.0 + v1.1',
     when: 'Now',
     title: 'Protection',
-    goal: 'Every everyday protection feature other self-hosted WAFs offer, all free. v1.0.0 ships rate limits, flood protection, visitor checks, verified bots, IP, country and ASN rules, automatic bans, password gates, health checks, your own certificates, CORS, redirects, error pages, the audit log and rule packs for WordPress, Magento and six more apps. v1.1 adds the rest.',
+    goal: 'Every everyday protection feature other self-hosted WAFs offer, all free. v1.0.0 ships rate limits, flood protection, visitor checks, verified bots, IP, country and ASN rules, automatic bans, password gates, health checks, your own certificates, CORS, redirects, error pages, the audit log and rule packs for WordPress, Magento and six more apps. v1.1 adds threat feeds, HTTP/3, Brotli, wildcard certificates, users and roles, a Windows service, .deb and .rpm packages, and faster checks of large bodies. Still to come: Homebrew, winget and Scoop, and an apt repository.',
     icon: <ShieldCheck />,
     current: true,
     items: [

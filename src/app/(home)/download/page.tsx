@@ -54,7 +54,7 @@ const platforms: Platform[] = [
       ['Config', '/etc/hostwall/hostwall.yaml'],
       ['Data', '/var/lib/hostwall'],
     ],
-    note: 'Re-running the script upgrades HostWall. To remove it: curl -fsSL https://www.hostwall.io/install | sh -s -- uninstall (add --purge to delete the config and data too). Prefer your package manager? From v1.1, each release also has .deb and .rpm packages: sudo apt install ./hostwall_<version>_linux_amd64.deb',
+    note: 'Re-running the script upgrades HostWall. To remove it: curl -fsSL https://www.hostwall.io/install | sh -s -- uninstall (add --purge to delete the config and data too). Prefer your package manager? Each release also has .deb and .rpm packages: sudo apt install ./hostwall_<version>_linux_amd64.deb',
     docs: d('installation/install-script'),
   },
   {
@@ -79,7 +79,7 @@ const platforms: Platform[] = [
     facts: [
       ['Image', 'ghcr.io/hostwall/hostwall'],
       ['Platforms', 'linux/amd64, linux/arm64'],
-      ['Tags', 'latest, 1.0, 1.0.0'],
+      ['Tags', 'latest, 1.1, 1.1.0'],
       ['Volume', '/var/lib/hostwall'],
       ['CLI', 'docker exec hostwall hostwall …'],
     ],
@@ -111,7 +111,7 @@ const platforms: Platform[] = [
     summary: 'Download the zip and install HostWall as a Windows service that starts with Windows, or run it in a PowerShell window to try it.',
     steps: [
       { title: 'Download and unzip', body: 'Get hostwall_<version>_windows_amd64.zip (or arm64) from the releases page, and unzip it to C:\\hostwall.' },
-      { title: 'Install the service', body: 'In PowerShell as Administrator (v1.1 and later). To only try it, run .\\hostwall.exe run instead.', code: 'cd C:\\hostwall\n.\\hostwall.exe service install', lang: 'powershell' },
+      { title: 'Install the service', body: 'In PowerShell as Administrator. To only try it, run .\\hostwall.exe run instead.', code: 'cd C:\\hostwall\n.\\hostwall.exe service install', lang: 'powershell' },
       { title: 'Open the firewall', body: 'Let visitors reach ports 80 and 443.', code: 'New-NetFirewallRule -DisplayName "HostWall" -Direction Inbound -Protocol TCP -LocalPort 80,443 -Action Allow', lang: 'powershell' },
       { title: 'Open the dashboard', body: 'Browse to https://127.0.0.1:9443. The first password is in C:\\ProgramData\\hostwall\\data\\initial-admin.txt.' },
     ],
@@ -131,7 +131,7 @@ const platforms: Platform[] = [
     steps: [
       {
         title: 'Download the archive and checksums',
-        code: `VERSION=v1.0.0
+        code: `VERSION=v1.1.0
 ARCH=amd64     # or arm64
 BASE="${releases}/download/$VERSION"
 curl -fLO "$BASE/hostwall_\${VERSION#v}_linux_\${ARCH}.tar.gz"
@@ -282,7 +282,7 @@ export default function DownloadPage() {
               Releases are built by GitHub Actions and carry build-provenance attestations, so you can check any file came from this repository’s release workflow:
             </p>
             <div className="mt-4">
-              <CodeBlock code="gh attestation verify hostwall_1.0.0_linux_amd64.tar.gz --repo hostwall/hostwall" />
+              <CodeBlock code="gh attestation verify hostwall_1.1.0_linux_amd64.tar.gz --repo hostwall/hostwall" />
             </div>
             <Link href={d('installation/manual')} className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-fd-primary hover:underline">
               How to verify a download <ArrowRight className="size-4" />
