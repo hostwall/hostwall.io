@@ -111,7 +111,7 @@ function Hero() {
           href="/roadmap"
           className="mb-7 inline-flex items-center gap-2 rounded-full border border-fd-border bg-fd-card/70 px-3 py-1 text-xs font-medium text-fd-muted-foreground backdrop-blur transition hover:text-fd-foreground"
         >
-          <span className="rounded-full bg-fd-primary px-1.5 py-0.5 text-[10px] font-semibold text-fd-primary-foreground">v1.1</span>
+          <span className="rounded-full bg-fd-primary px-1.5 py-0.5 text-[10px] font-semibold text-fd-primary-foreground">v1.2</span>
           Stable release, free and open source
           <ArrowRight className="size-3" />
         </Link>
@@ -345,7 +345,7 @@ function Highlights() {
       id="features"
       eyebrow="Features"
       title="What’s included."
-      lead={`${countNow} features ship today, with alerts, more DNS providers and more coming next. All of it free.`}
+      lead={`${countNow} features ship today, with a weekly report, a new detection engine and more coming next. All of it free.`}
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(([icon, title, body, doc]) => (

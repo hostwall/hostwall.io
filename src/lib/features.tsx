@@ -47,7 +47,7 @@ import type { Status } from '@/components/marketing';
 export type Feature = { icon: ReactNode; title: string; body: string; status: Status; doc?: string };
 export type FeatureGroup = { id: string; icon: ReactNode; title: string; lead: string; items: Feature[] };
 
-// The full feature list. "now" ships today (v1.1); "next" is coming next;
+// The full feature list. "now" ships today (v1.2); "next" is coming next;
 // "later" is on the roadmap (v1.2 to v2.0). Keep in step with ROADMAP.md.
 export const featureGroups: FeatureGroup[] = [
   {
@@ -79,7 +79,7 @@ export const featureGroups: FeatureGroup[] = [
     items: [
       { icon: <Waypoints />, title: 'Reverse proxy for many sites', body: 'Any number of domains on one server, each with its own app and settings.', status: 'now', doc: 'add-a-site' },
       { icon: <Lock />, title: 'Automatic HTTPS', body: 'Free Let’s Encrypt certificates, issued and renewed for you, with HTTP-to-HTTPS redirects.', status: 'now', doc: 'https' },
-      { icon: <Lock />, title: 'Wildcard certificates', body: 'Certificates for *.example.com through the DNS challenge (Cloudflare now; Route 53, DigitalOcean, Hetzner, Porkbun, OVH and six more coming next), which also works with port 80 closed.', status: 'now', doc: 'https' },
+      { icon: <Lock />, title: 'Wildcard certificates', body: 'Certificates for *.example.com through the DNS challenge with 12 DNS providers, including Cloudflare, Route 53, DigitalOcean, Hetzner, Porkbun and OVH. Also works with port 80 closed.', status: 'now', doc: 'https' },
       { icon: <Zap />, title: 'HTTP/3, HTTP/2 and WebSocket', body: 'All work by default, including live apps and chat. HTTP/3 makes pages faster on phones and busy networks.', status: 'now', doc: 'configuration' },
       { icon: <Split />, title: 'Load balancing', body: 'Give a site several app addresses and share requests between them, in turn or sticky per visitor.', status: 'now', doc: 'configuration' },
       { icon: <SlidersHorizontal />, title: 'Proxy controls', body: 'Host header, request and response headers, app timeout, upload size limit, and apps with self-signed certificates.', status: 'now', doc: 'configuration' },
@@ -104,7 +104,7 @@ export const featureGroups: FeatureGroup[] = [
       { icon: <Layers />, title: 'Edit sites from the dashboard', body: 'Change modes and options for every site, including sites from your config file.', status: 'now', doc: 'dashboard/sites' },
       { icon: <ListChecks />, title: 'Activity log', body: 'Every sign-in and every change to sites, rules and settings, with who made it and from where.', status: 'now', doc: 'dashboard/activity' },
       { icon: <Activity />, title: 'Prometheus metrics', body: 'Requests, results, upstream errors and WAF timing for Grafana and friends.', status: 'now', doc: 'configuration' },
-      { icon: <Bell />, title: 'Alerts', body: 'Slack, Discord, Telegram, ntfy, email and webhook alerts for attack spikes, downtime, certificate problems, sign-ins and floods, with a test button.', status: 'next', doc: 'configuration' },
+      { icon: <Bell />, title: 'Alerts', body: 'Slack, Discord, Telegram, ntfy, email and webhook alerts for attack spikes, downtime, certificate problems, sign-ins and floods, with a test button.', status: 'now', doc: 'configuration' },
     ],
   },
   {

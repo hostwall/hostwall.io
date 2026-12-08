@@ -79,7 +79,7 @@ const platforms: Platform[] = [
     facts: [
       ['Image', 'ghcr.io/hostwall/hostwall'],
       ['Platforms', 'linux/amd64, linux/arm64'],
-      ['Tags', 'latest, 1.1, 1.1.0'],
+      ['Tags', 'latest, 1.2, 1.2.0'],
       ['Volume', '/var/lib/hostwall'],
       ['CLI', 'docker exec hostwall hostwall …'],
     ],
@@ -131,7 +131,7 @@ const platforms: Platform[] = [
     steps: [
       {
         title: 'Download the archive and checksums',
-        code: `VERSION=v1.1.0
+        code: `VERSION=v1.2.0
 ARCH=amd64     # or arm64
 BASE="${releases}/download/$VERSION"
 curl -fLO "$BASE/hostwall_\${VERSION#v}_linux_\${ARCH}.tar.gz"
@@ -282,7 +282,7 @@ export default function DownloadPage() {
               Releases are built by GitHub Actions and carry build-provenance attestations, so you can check any file came from this repository’s release workflow:
             </p>
             <div className="mt-4">
-              <CodeBlock code="gh attestation verify hostwall_1.1.0_linux_amd64.tar.gz --repo hostwall/hostwall" />
+              <CodeBlock code="gh attestation verify hostwall_1.2.0_linux_amd64.tar.gz --repo hostwall/hostwall" />
             </div>
             <Link href={d('installation/manual')} className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-fd-primary hover:underline">
               How to verify a download <ArrowRight className="size-4" />
