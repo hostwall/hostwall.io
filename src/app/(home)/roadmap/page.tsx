@@ -8,7 +8,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = pageMeta({
   title: "Roadmap",
   imageTitle: "HostWall Roadmap: What’s Coming Next",
-  description: "What is planned for HostWall after v1.1: package repositories, a new detection engine and alerts in v1.2, and clustering in v2.0. All free.",
+  description: "What is planned for HostWall after v1.1: package repositories, a new detection engine and a weekly report in v1.2, and clustering in v2.0. All free.",
   path: '/roadmap/',
   eyebrow: "Roadmap",
 });
@@ -39,7 +39,7 @@ const phases: Phase[] = [
     v: 'v1.0 + v1.1',
     when: 'Now',
     title: 'Protection',
-    goal: 'Every everyday protection feature other self-hosted WAFs offer, all free. v1.0.0 ships rate limits, flood protection, visitor checks, verified bots, IP, country and ASN rules, automatic bans, password gates, health checks, your own certificates, CORS, redirects, error pages, the audit log and rule packs for WordPress, Magento and six more apps. v1.1 adds threat feeds, HTTP/3, Brotli, wildcard certificates, users and roles, a Windows service, .deb and .rpm packages, and faster checks of large bodies. Still to come: Homebrew, winget and Scoop, and an apt repository.',
+    goal: 'Every everyday protection feature other self-hosted WAFs offer, all free. v1.0.0 ships rate limits, flood protection, visitor checks, verified bots, IP, country and ASN rules, automatic bans, password gates, health checks, your own certificates, CORS, redirects, error pages, the audit log and rule packs for WordPress, Magento and six more apps. v1.1 adds threat feeds, HTTP/3, Brotli, wildcard certificates, users and roles, a Windows service, .deb and .rpm packages, and faster checks of large bodies. Coming next: alerts to Slack, Discord, Telegram, ntfy, email and webhooks, and wildcard certificates with eleven more DNS providers. Still to come: Homebrew, winget and Scoop, and an apt repository.',
     icon: <ShieldCheck />,
     current: true,
     items: [
@@ -50,9 +50,9 @@ const phases: Phase[] = [
       'Automatic bans for scanners and abusive clients',
       'Password gate per site or path',
       'Load balancing with health checks; HTTP/3',
-      'DNS challenge, wildcard and custom certificates',
+      'DNS challenge with 12 DNS providers; wildcard and custom certificates',
       'Custom block and error pages, redirects, CORS, Brotli',
-      'Users and roles, audit log',
+      'Users and roles, audit log; alerts to Slack, Discord, Telegram, ntfy, email and webhooks',
       'Rule packs for WordPress, Magento, Laravel, Next.js and APIs',
       'Packages for apt, yum, Homebrew, winget and Scoop',
     ],
@@ -68,7 +68,7 @@ const phases: Phase[] = [
       'Open benchmark of attack and clean traffic',
       'Virtual patches for new CVEs as an open rule feed',
       'Exception suggestions from monitor mode',
-      'Alerts: Slack, Discord, Telegram, email, webhook; weekly report',
+      'Weekly security report',
       'Single sign-on (OpenID Connect) for sites and the dashboard',
       'Mutual TLS, caching, S3 backups, OpenTelemetry',
       'Dashboard translations',

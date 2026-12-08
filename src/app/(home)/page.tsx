@@ -345,7 +345,7 @@ function Highlights() {
       id="features"
       eyebrow="Features"
       title="What’s included."
-      lead={`${countNow} features ship today, with bot challenges, alerts and more coming next. All of it free.`}
+      lead={`${countNow} features ship today, with alerts, more DNS providers and more coming next. All of it free.`}
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(([icon, title, body, doc]) => (
